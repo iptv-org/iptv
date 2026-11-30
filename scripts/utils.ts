@@ -38,19 +38,55 @@ export function isURI(string: string): boolean {
   }
 }
 
+// Sorts the query parameters like URLSearchParams.sort(), but keeps each one as written, so
+// escapes like %26, %3D and %2B are not decoded the way normalize-url's own sorting does
+function sortQueryParameters(url: string): string {
+  const queryStart = url.indexOf('?')
+  if (queryStart === -1) return url
+  const hashStart = url.indexOf('#', queryStart)
+  const queryEnd = hashStart === -1 ? url.length : hashStart
+  const getName = (param: string) => new URLSearchParams(param).keys().next().value ?? ''
+  const params = url
+    .slice(queryStart + 1, queryEnd)
+    .split('&')
+    .filter(Boolean)
+    .map(param => ({ param, name: getName(param) }))
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    .map(({ param }) => param)
+  const query = params.length ? `?${params.join('&')}` : ''
+
+  return url.slice(0, queryStart) + query + url.slice(queryEnd)
+}
+
 export function normalizeURL(url: string): string {
+  // decodeURI, here and inside normalize-url, would turn %25 into a bare "%", so it is swapped
+  // for a placeholder that is put back once the link is decoded
   let normalized: string
   try {
-    normalized = normalizeUrl(url, { stripWWW: false })
+    normalized = sortQueryParameters(
+      normalizeUrl(url.replace(/%25/gi, '\uE000'), { stripWWW: false, sortQueryParameters: false })
+    )
   } catch {
     return url.replace(/\s/g, '+')
   }
 
+  let decoded: string
   try {
-    return decodeURIComponent(normalized).replace(/\s/g, '+')
+    // decodeURI keeps escapes like %2F, %3F and %23, which would change the URL if decoded
+    decoded = decodeURI(normalized)
   } catch {
-    return normalized.replace(/\s/g, '+')
+    decoded = normalized
   }
+  decoded = decoded.replace(/\uE000|%EE%80%80/gi, '%25')
+
+  // "+" means a space only in the query; in the path it is a plus sign
+  const queryStart = decoded.indexOf('?')
+  if (queryStart === -1) return decoded.replace(/\s/g, '%20')
+
+  return (
+    decoded.slice(0, queryStart).replace(/\s/g, '%20') +
+    decoded.slice(queryStart).replace(/\s/g, '+')
+  )
 }
 
 function isInsideDirectory(rootDir: string, target: string): boolean {
@@ -88,8 +124,8 @@ export function truncate(string: string, limit: number = 100) {
 type StreamInfo = {
   resolution: { width: number; height: number }
   bandwidth: number
-  frameRate: number
-  codecs: string
+  frameRate?: number
+  codecs?: string
 }
 
 export async function getStreamInfo(
@@ -151,6 +187,10 @@ export async function getStreamInfo(
 
   if (!data) return undefined
 
+  return parseStreamInfo(url, data)
+}
+
+export function parseStreamInfo(url: string, data: string): StreamInfo | undefined {
   let info: StreamInfo | undefined
 
   if (url.includes('.m3u8')) {
@@ -162,7 +202,7 @@ export async function getStreamInfo(
       if (playlist && playlist.isMasterPlaylist && playlist.variants.length) {
         const v = orderBy(playlist.variants, ['bandwidth'], ['desc'])[0]
 
-        if (v && v.resolution && v.frameRate && v.codecs) {
+        if (v && v.resolution) {
           info = {
             resolution: { width: v.resolution.width, height: v.resolution.height },
             bandwidth: v.bandwidth,
@@ -175,22 +215,26 @@ export async function getStreamInfo(
       // do nothing
     }
   } else if (url.includes('.mpd')) {
-    const manifest = parseManifest(data, {
-      manifestUri: url,
-      eventHandler: ({ type, message }) => console.log(`${type}: ${message}`)
-    })
+    try {
+      const manifest = parseManifest(data, {
+        manifestUri: url,
+        eventHandler: ({ type, message }) => console.log(`${type}: ${message}`)
+      })
 
-    const playlist = orderBy(manifest.playlists, [p => p.attributes.BANDWIDTH], ['desc'])[0]
+      const playlist = orderBy(manifest.playlists, [p => p.attributes.BANDWIDTH], ['desc'])[0]
 
-    if (playlist) {
-      const attr = playlist.attributes
+      if (playlist) {
+        const attr = playlist.attributes
 
-      info = {
-        resolution: { width: attr.RESOLUTION.width, height: attr.RESOLUTION.height },
-        bandwidth: attr.BANDWIDTH,
-        frameRate: attr['FRAME-RATE'],
-        codecs: attr.CODECS
+        info = {
+          resolution: { width: attr.RESOLUTION.width, height: attr.RESOLUTION.height },
+          bandwidth: attr.BANDWIDTH,
+          frameRate: attr['FRAME-RATE'],
+          codecs: attr.CODECS
+        }
       }
+    } catch {
+      // do nothing
     }
   }
 
@@ -199,7 +243,9 @@ export async function getStreamInfo(
 
 export async function loadIssues(props?: { labels: string | string[] }) {
   const CustomOctokit = Octokit.plugin(paginateRest, restEndpointMethods)
-  const octokit = new CustomOctokit()
+  const octokit = new CustomOctokit({
+    auth: process.env.GITHUB_TOKEN
+  })
 
   let labels = ''
   if (props && props.labels) {
