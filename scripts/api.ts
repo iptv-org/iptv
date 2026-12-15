@@ -134,7 +134,14 @@ async function downloadData() {
     requests.push(request)
   }
 
-  await Promise.allSettled(requests).catch(console.error)
+  const results = await Promise.allSettled(requests)
+
+  results.forEach((result, index) => {
+    if (result.status === 'fulfilled') return
+
+    console.error(`Failed to download ${files[index]}.json: ${result.reason}`)
+    process.exitCode = 1
+  })
 }
 
 function searchChannels(query: string): Collection<sdk.Models.Channel> {
