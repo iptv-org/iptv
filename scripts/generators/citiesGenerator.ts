@@ -1,27 +1,26 @@
-import { Storage, File } from '@freearhey/storage-js'
+import { BaseGenerator, type BaseGeneratorProps } from './baseGenerator'
+import { Storage } from '@freearhey/storage-js'
 import { PUBLIC_DIR, EOL } from '../constants'
 import { Stream, Playlist } from '../models'
 import { Collection } from '@freearhey/core'
 import { Generator } from './generator'
 import * as sdk from '@iptv-org/sdk'
 
-type CitiesGeneratorProps = {
-  streams: Collection<Stream>
+type CitiesGeneratorProps = BaseGeneratorProps & {
   cities: Collection<sdk.Models.City>
-  logFile: File
 }
 
-export class CitiesGenerator implements Generator {
-  streams: Collection<Stream>
+export class CitiesGenerator extends BaseGenerator implements Generator {
   cities: Collection<sdk.Models.City>
-  storage: Storage
-  logFile: File
 
-  constructor({ streams, cities, logFile }: CitiesGeneratorProps) {
+  constructor({ streams, cities, logFile, locale }: CitiesGeneratorProps) {
+    super()
+
     this.streams = streams.clone()
     this.cities = cities
     this.storage = new Storage(PUBLIC_DIR)
     this.logFile = logFile
+    this.locale = locale
   }
 
   async generate(): Promise<void> {
@@ -42,10 +41,15 @@ export class CitiesGenerator implements Generator {
       const cityStreams = streamsGroupedByCityCode[cityCode]
 
       const playlist = new Playlist(cityStreams, { public: true, raw: false })
-      const filepath = `cities/${cityCode.toLowerCase()}.m3u`
+      const filepath = this.getFilepath(`cities/${cityCode.toLowerCase()}.m3u`)
       await this.storage.save(filepath, playlist.toString())
       this.logFile.append(
-        JSON.stringify({ type: 'city', filepath, count: playlist.streams.count() }) + EOL
+        JSON.stringify({
+          locale: this.locale,
+          namespace: 'cities',
+          filepath,
+          count: playlist.streams.count()
+        }) + EOL
       )
     }
   }

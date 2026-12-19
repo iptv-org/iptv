@@ -15,7 +15,7 @@ export class LanguagesTable implements Table {
     let items = new Collection<HTMLTableItem>()
     parser
       .parse(generatorsLog)
-      .filter((logItem: LogItem) => logItem.type === 'language')
+      .filter((logItem: LogItem) => logItem.namespace === 'languages' && !logItem.locale)
       .forEach((logItem: LogItem) => {
         if (logItem.filepath.includes('undefined')) {
           items.add([

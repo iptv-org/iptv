@@ -1,21 +1,21 @@
-import { Storage, File } from '@freearhey/storage-js'
+import { BaseGenerator, BaseGeneratorProps } from './baseGenerator'
+import { Storage } from '@freearhey/storage-js'
 import { PUBLIC_DIR, EOL } from '../constants'
 import { Playlist, Stream } from '../models'
 import { Collection } from '@freearhey/core'
 import { Generator } from './generator'
 import * as sdk from '@iptv-org/sdk'
 
-type LanguagesGeneratorProps = { streams: Collection<Stream>; logFile: File }
+type LanguagesGeneratorProps = BaseGeneratorProps
 
-export class LanguagesGenerator implements Generator {
-  streams: Collection<Stream>
-  storage: Storage
-  logFile: File
+export class LanguagesGenerator extends BaseGenerator implements Generator {
+  constructor({ streams, logFile, locale }: LanguagesGeneratorProps) {
+    super()
 
-  constructor({ streams, logFile }: LanguagesGeneratorProps) {
     this.streams = streams.clone()
     this.storage = new Storage(PUBLIC_DIR)
     this.logFile = logFile
+    this.locale = locale
   }
 
   async generate(): Promise<void> {
@@ -38,10 +38,15 @@ export class LanguagesGenerator implements Generator {
         if (languageStreams.isEmpty()) return
 
         const playlist = new Playlist(languageStreams, { public: true, raw: false })
-        const filepath = `languages/${language.code}.m3u`
+        const filepath = this.getFilepath(`languages/${language.code}.m3u`)
         await this.storage.save(filepath, playlist.toString())
         this.logFile.append(
-          JSON.stringify({ type: 'language', filepath, count: playlist.streams.count() }) + EOL
+          JSON.stringify({
+            locale: this.locale,
+            namespace: 'languages',
+            filepath,
+            count: playlist.streams.count()
+          }) + EOL
         )
       })
 
@@ -49,10 +54,15 @@ export class LanguagesGenerator implements Generator {
     if (undefinedStreams.isEmpty()) return
 
     const playlist = new Playlist(undefinedStreams, { public: true, raw: false })
-    const filepath = 'languages/undefined.m3u'
+    const filepath = this.getFilepath('languages/undefined.m3u')
     await this.storage.save(filepath, playlist.toString())
     this.logFile.append(
-      JSON.stringify({ type: 'language', filepath, count: playlist.streams.count() }) + EOL
+      JSON.stringify({
+        locale: this.locale,
+        namespace: 'languages',
+        filepath,
+        count: playlist.streams.count()
+      }) + EOL
     )
   }
 }

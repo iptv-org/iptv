@@ -20,9 +20,15 @@ export class CountriesTable implements Table {
     const logsStorage = new Storage(LOGS_DIR)
     const generatorsLog = await logsStorage.load('generators.log')
     const parsed = parser.parse(generatorsLog)
-    const logCountries = parsed.filter((logItem: LogItem) => logItem.type === 'country')
-    const logSubdivisions = parsed.filter((logItem: LogItem) => logItem.type === 'subdivision')
-    const logCities = parsed.filter((logItem: LogItem) => logItem.type === 'city')
+    const logCountries = parsed.filter(
+      (logItem: LogItem) => logItem.namespace === 'countries' && !logItem.locale
+    )
+    const logSubdivisions = parsed.filter(
+      (logItem: LogItem) => logItem.namespace === 'subdivisions' && !logItem.locale
+    )
+    const logCities = parsed.filter(
+      (logItem: LogItem) => logItem.namespace === 'cities' && !logItem.locale
+    )
 
     let items = new Collection()
     data.countries.forEach((country: sdk.Models.Country) => {
