@@ -1,25 +1,21 @@
-import { LOGS_DIR, README_DIR } from '../constants'
+import { LOGS_DIR, GH_PAGES_URL } from '../constants'
 import { Storage } from '@freearhey/storage-js'
 import { Collection } from '@freearhey/core'
 import { LogParser, LogItem } from '../core'
+import { List, ListItem } from './list'
 import * as sdk from '@iptv-org/sdk'
-import { Table } from './table'
 import { data } from '../api'
 
-type ListItem = {
-  index: string
-  count: number
-  link: string
-  name: string
-  children: Collection<ListItem>
-}
-
-export class CountriesTable implements Table {
-  async create() {
+export class CountriesList implements List {
+  async create(locale: string = 'en'): Promise<string> {
     const parser = new LogParser()
     const logsStorage = new Storage(LOGS_DIR)
     const generatorsLog = await logsStorage.load('generators.log')
     const parsed = parser.parse(generatorsLog)
+
+    const localePath = locale === 'en' ? '' : `/locales/${locale}`
+    const baseUrl = `${GH_PAGES_URL}${localePath}`
+
     const logCountries = parsed.filter(
       (logItem: LogItem) => logItem.namespace === 'countries' && !logItem.locale
     )
@@ -30,19 +26,23 @@ export class CountriesTable implements Table {
       (logItem: LogItem) => logItem.namespace === 'cities' && !logItem.locale
     )
 
-    let items = new Collection()
+    let items = new Collection<ListItem>()
     data.countries.forEach((country: sdk.Models.Country) => {
       const countryCode = country.code
+      const countryName = data.i18n.t(`countries:${countryCode}/name`, {
+        lng: locale,
+        defaultValue: country.name
+      })
       const countriesLogItem = logCountries.find(
         (logItem: LogItem) => logItem.filepath === `countries/${countryCode.toLowerCase()}.m3u`
       )
 
       const countryItem: ListItem = {
-        index: country.name,
+        index: countryName,
         count: 0,
-        link: `https://iptv-org.github.io/iptv/countries/${countryCode.toLowerCase()}.m3u`,
-        name: `${country.flag} ${country.name}`,
-        children: new Collection()
+        link: `${baseUrl}/countries/${countryCode.toLowerCase()}.m3u`,
+        name: `${country.flag} ${countryName}`,
+        children: new Collection<ListItem>()
       }
 
       if (countriesLogItem) {
@@ -55,26 +55,24 @@ export class CountriesTable implements Table {
       const countryCities = data.cities.filter(
         (city: sdk.Models.City) => city.country === countryCode
       )
-      if (countrySubdivisions.isNotEmpty()) {
-        data.subdivisions.forEach((subdivision: sdk.Models.Subdivision) => {
-          if (subdivision.country !== countryCode) return
 
+      if (countrySubdivisions.isNotEmpty()) {
+        countrySubdivisions.forEach((subdivision: sdk.Models.Subdivision) => {
           const subdivisionCode = subdivision.code
-          const subdivisionCities = countryCities.filter(
-            (city: sdk.Models.City) =>
-              (city.subdivision && city.subdivision === subdivisionCode) ||
-              city.country === subdivision.country
-          )
+          const subdivisionName = data.i18n.t(`subdivisions:${subdivisionCode}/name`, {
+            lng: locale,
+            defaultValue: subdivision.name
+          })
           const subdivisionsLogItem = logSubdivisions.find(
             (logItem: LogItem) =>
               logItem.filepath === `subdivisions/${subdivisionCode.toLowerCase()}.m3u`
           )
 
           const subdivisionItem: ListItem = {
-            index: subdivision.name,
-            name: subdivision.name,
+            index: subdivisionName,
+            name: subdivisionName,
             count: 0,
-            link: `https://iptv-org.github.io/iptv/subdivisions/${subdivisionCode.toLowerCase()}.m3u`,
+            link: `${baseUrl}/subdivisions/${subdivisionCode.toLowerCase()}.m3u`,
             children: new Collection<ListItem>()
           }
 
@@ -82,19 +80,24 @@ export class CountriesTable implements Table {
             subdivisionItem.count = subdivisionsLogItem.count
           }
 
-          subdivisionCities.forEach((city: sdk.Models.City) => {
-            if (city.country !== countryCode || city.subdivision !== subdivisionCode) return
+          countryCities.forEach((city: sdk.Models.City) => {
+            if (city.subdivision !== subdivisionCode) return
             const citiesLogItem = logCities.find(
               (logItem: LogItem) => logItem.filepath === `cities/${city.code.toLowerCase()}.m3u`
             )
 
             if (!citiesLogItem) return
 
+            const cityName = data.i18n.t(`cities:${city.code}/name`, {
+              lng: locale,
+              defaultValue: city.name
+            })
+
             subdivisionItem.children.add({
-              index: city.name,
-              name: city.name,
+              index: cityName,
+              name: cityName,
               count: citiesLogItem.count,
-              link: `https://iptv-org.github.io/iptv/${citiesLogItem.filepath}`,
+              link: `${baseUrl}/${citiesLogItem.filepath}`,
               children: new Collection<ListItem>()
             })
           })
@@ -111,12 +114,17 @@ export class CountriesTable implements Table {
 
           if (!citiesLogItem) return
 
+          const cityName = data.i18n.t(`cities:${city.code}/name`, {
+            lng: locale,
+            defaultValue: city.name
+          })
+
           countryItem.children.add({
-            index: city.name,
-            name: city.name,
+            index: cityName,
+            name: cityName,
             count: citiesLogItem.count,
-            link: `https://iptv-org.github.io/iptv/${citiesLogItem.filepath}`,
-            children: new Collection()
+            link: `${baseUrl}/${citiesLogItem.filepath}`,
+            children: new Collection<ListItem>()
           })
         })
       }
@@ -131,12 +139,13 @@ export class CountriesTable implements Table {
     )
 
     if (internationalLogItem) {
+      const intlLabel = data.i18n.t('International', { lng: locale, defaultValue: 'International' })
       items.add({
         index: 'ZZ',
-        name: '🌐 International',
+        name: `🌐 ${intlLabel}`,
         count: internationalLogItem.count,
-        link: `https://iptv-org.github.io/iptv/${internationalLogItem.filepath}`,
-        children: new Collection()
+        link: `${baseUrl}/${internationalLogItem.filepath}`,
+        children: new Collection<ListItem>()
       })
     }
 
@@ -145,38 +154,36 @@ export class CountriesTable implements Table {
     )
 
     if (undefinedLogItem) {
+      const undefinedLabel = data.i18n.t('Undefined', { lng: locale, defaultValue: 'Undefined' })
       items.add({
         index: 'ZZZ',
-        name: 'Undefined',
+        name: undefinedLabel,
         count: undefinedLogItem.count,
-        link: `https://iptv-org.github.io/iptv/${undefinedLogItem.filepath}`,
-        children: new Collection()
+        link: `${baseUrl}/${undefinedLogItem.filepath}`,
+        children: new Collection<ListItem>()
       })
     }
 
-    items = items.sortBy(item => item.index)
+    items = items.sortBy((item: ListItem) => item.index)
 
-    const output = items
-      .map((item: ListItem) => {
-        let row = `- ${item.name} <code>${item.link}</code>`
+    return items
+      .map((country: ListItem) => {
+        let row = `- ${country.name} <code>${country.link}</code>`
 
-        item.children
-          .sortBy((item: ListItem) => item.index)
-          .forEach((item: ListItem) => {
-            row += `\r\n  - ${item.name} <code>${item.link}</code>`
+        country.children
+          .sortBy((sub: ListItem) => sub.index)
+          .forEach((sub: ListItem) => {
+            row += `\r\n  - ${sub.name} <code>${sub.link}</code>`
 
-            item.children
-              .sortBy((item: ListItem) => item.index)
-              .forEach((item: ListItem) => {
-                row += `\r\n    - ${item.name} <code>${item.link}</code>`
+            sub.children
+              .sortBy((city: ListItem) => city.index)
+              .forEach((city: ListItem) => {
+                row += `\r\n    - ${city.name} <code>${city.link}</code>`
               })
           })
 
         return row
       })
       .join('\r\n')
-
-    const readmeStorage = new Storage(README_DIR)
-    await readmeStorage.save('_countries.md', output)
   }
 }

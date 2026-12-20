@@ -1,4 +1,4 @@
 export * from './categoriesTable'
-export * from './countriesTable'
+export * from './countriesList'
 export * from './languagesTable'
-export * from './regionsTable'
+export * from './regionsList'

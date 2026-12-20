@@ -1,23 +1,21 @@
-import { LOGS_DIR, README_DIR } from '../constants'
+import { LOGS_DIR, GH_PAGES_URL } from '../constants'
 import { Storage } from '@freearhey/storage-js'
 import { LogParser, LogItem } from '../core'
 import { Collection } from '@freearhey/core'
+import { List, ListItem } from './list'
 import * as sdk from '@iptv-org/sdk'
-import { Table } from './table'
 import { data } from '../api'
 
-type ListItem = {
-  name: string
-  count: number
-  link: string
-}
-
-export class RegionsTable implements Table {
-  async create() {
+export class RegionsList implements List {
+  async create(locale: string = 'en'): Promise<string> {
     const parser = new LogParser()
     const logsStorage = new Storage(LOGS_DIR)
     const generatorsLog = await logsStorage.load('generators.log')
     const parsed = parser.parse(generatorsLog)
+
+    const localePath = locale === 'en' ? '' : `/locales/${locale}`
+    const baseUrl = `${GH_PAGES_URL}${localePath}`
+
     const logRegions = parsed.filter(
       (logItem: LogItem) => logItem.namespace === 'regions' && !logItem.locale
     )
@@ -30,22 +28,20 @@ export class RegionsTable implements Table {
 
       if (!logItem) return
 
+      const regionName = data.i18n.t(`regions:${region.code}/name`, {
+        lng: locale,
+        defaultValue: region.name
+      })
+
       items.add({
-        name: region.name,
+        name: regionName,
         count: logItem.count,
-        link: `https://iptv-org.github.io/iptv/${logItem.filepath}`
+        link: `${baseUrl}/${logItem.filepath}`
       })
     })
 
-    items = items.sortBy(item => item.name)
+    items = items.sortBy((item: ListItem) => item.name)
 
-    const output = items
-      .map(item => {
-        return `- ${item.name} <code>${item.link}</code>`
-      })
-      .join('\r\n')
-
-    const readmeStorage = new Storage(README_DIR)
-    await readmeStorage.save('_regions.md', output)
+    return items.map((item: ListItem) => `- ${item.name} <code>${item.link}</code>`).join('\r\n')
   }
 }
