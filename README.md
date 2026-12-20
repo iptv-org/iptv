@@ -1,5 +1,11 @@
 # IPTV [![update](https://github.com/iptv-org/iptv/actions/workflows/update.yml/badge.svg)](https://github.com/iptv-org/iptv/actions/workflows/update.yml)
 
+<!-- @auto-generated locales:start -->
+
+**English** • [Español](docs/es/readme.md)
+
+<!-- @auto-generated locales:end -->
+
 Collection of publicly available IPTV (Internet Protocol television) channels from all over the world.
 
 ## Table of contents
@@ -18,9 +24,9 @@ Collection of publicly available IPTV (Internet Protocol television) channels fr
 
 ## How to use?
 
-Simply paste the link to one of the playlists into [any video player](https://github.com/iptv-org/awesome-iptv#apps) that supports live streaming and press _Open_.
+Simply paste the link to one of the playlists into [any video player](https://github.com/iptv-org/awesome-iptv/discussions/categories/players) that supports live streaming and press _Open_.
 
-![VLC Network Panel](https://github.com/iptv-org/iptv/raw/master/.readme/preview.png)
+![VLC Network Panel](docs/en/assets/preview.png)
 
 ## Playlists
 
@@ -30,7 +36,7 @@ The main playlist containing all channels available in the repository can be fou
 https://iptv-org.github.io/iptv/index.m3u
 ```
 
-Links to other playlists can be found in the [PLAYLISTS.md](PLAYLISTS.md) file.
+Links to other playlists can be found on the [Playlists](docs/en/playlists.md) page.
 
 ## EPG
 
@@ -54,7 +60,7 @@ If you have a question or idea, welcome to the [Discussions](https://github.com/
 
 ## FAQ
 
-The answers to the most popular questions can be found in the [FAQ.md](FAQ.md) file.
+The answers to the most popular questions can be found on the [FAQ](docs/en/faq.md) page.
 
 ## Contribution
 
@@ -76,4 +82,4 @@ No video files are stored in this repository. The repository simply contains use
 
 ## License
 
-[![CC0](http://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](LICENSE)
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](LICENSE)
