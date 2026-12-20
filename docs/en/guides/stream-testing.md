@@ -1,5 +1,8 @@
 # Stream Testing
 
+<!-- @auto-generated locales:start -->
+<!-- @auto-generated locales:end -->
+
 To make sure a stream link is working properly, just follow these simple steps:
 
 1. Open it in a media player that supports [HLS](https://en.wikipedia.org/wiki/HTTP_Live_Streaming) or [DASH](https://en.wikipedia.org/wiki/Dynamic_Adaptive_Streaming_over_HTTP) streams. In the examples below, we will use [VLC media player](https://www.videolan.org/vlc/index.html).

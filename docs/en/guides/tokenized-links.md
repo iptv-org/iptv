@@ -1,5 +1,8 @@
 # Tokenized Links
 
+<!-- @auto-generated locales:start -->
+<!-- @auto-generated locales:end -->
+
 Tokenized links are personalized hyperlinks that contain a unique, machine-generated string of characters (a token) to grant access to an IPTV stream.
 
 Examples:

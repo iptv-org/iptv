@@ -1,5 +1,8 @@
 # Scripts
 
+<!-- @auto-generated locales:start -->
+<!-- @auto-generated locales:end -->
+
 The repository contains a few scripts created to automate routine processes and make it a bit easier to maintain.
 
 For the scripts to work, you must have [Node.js](https://nodejs.org/en) installed on your computer.
@@ -11,6 +14,7 @@ For the scripts to work, you must have [Node.js](https://nodejs.org/en) installe
 - [act:validate_issue](#actvalidate_issue)
 - [act:validate_label](#actvalidate_label)
 - [api:load](#apiload)
+- [docs:update](#docsupdate)
 - [discussion:validate](#discussionvalidate)
 - [issue:validate](#issuevalidate)
 - [playlist:format](#playlistformat)
@@ -21,7 +25,6 @@ For the scripts to work, you must have [Node.js](https://nodejs.org/en) installe
 - [playlist:test](#playlisttest)
 - [playlist:edit](#playlistedit)
 - [playlist:export](#playlistexport)
-- [readme:update](#readmeupdate)
 - [report:create](#reportcreate)
 - [lint](#lint)
 - [test](#test)
@@ -80,6 +83,14 @@ Downloads the latest channel and stream data from the [iptv-org/api](https://git
 
 ```sh
 npm run api:load
+```
+
+## docs:update
+
+Updates auto-generated sections across all documentation files.
+
+```sh
+npm run docs:update
 ```
 
 ## discussion:validate
@@ -201,14 +212,6 @@ Creates a JSON file with all streams for the [iptv-org/api](https://github.com/i
 
 ```sh
 npm run playlist:export
-```
-
-## readme:update
-
-Updates the configuration and list of available streams in [PLAYLISTS.md](../PLAYLISTS.md).
-
-```sh
-npm run readme:update
 ```
 
 ## report:create

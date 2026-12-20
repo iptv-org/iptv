@@ -1,5 +1,8 @@
 # Stream ID
 
+<!-- @auto-generated locales:start -->
+<!-- @auto-generated locales:end -->
+
 A stream ID is a unique identifier for a stream that consists of a channel ID and a feed ID separated by the `@` symbol.
 
 ```

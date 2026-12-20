@@ -1,5 +1,8 @@
 ### Xtream Codes
 
+<!-- @auto-generated locales:start -->
+<!-- @auto-generated locales:end -->
+
 Most Xtream Codes stream links look like this:
 
 `http(s)://{hostname}:{port}/{username}/{password}/{channelID}` _(the port is often `25461`)_

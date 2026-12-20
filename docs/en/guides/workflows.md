@@ -1,5 +1,8 @@
 # Workflows
 
+<!-- @auto-generated locales:start -->
+<!-- @auto-generated locales:end -->
+
 To automate running the [scripts](./scripts.md), we use [GitHub Actions workflows](https://docs.github.com/en/actions/using-workflows).
 
 Each workflow includes its own set of scripts that can be run either manually or in response to a repository event.
@@ -14,7 +17,7 @@ Sequentially runs the `api:load`, `playlist:format`, `playlist:lint`, and `playl
 
 ## update
 
-Runs every day at 0:00 UTC. It sequentially executes the `api:load`, `playlist:update`, `playlist:lint`, `playlist:validate`, `playlist:generate`, `playlist:export`, and `readme:update` scripts, then automatically deploys the updated files if successful.
+Runs every day at 0:00 UTC. It sequentially executes the `api:load`, `playlist:update`, `playlist:lint`, `playlist:validate`, `playlist:generate`, `playlist:export`, and `docs:update` scripts, then automatically deploys the updated files if successful.
 
 ## validate_discussion
 

@@ -1,5 +1,8 @@
 # Geo-blocking
 
+<!-- @auto-generated locales:start -->
+<!-- @auto-generated locales:end -->
+
 Sometimes providers block streams from being played in certain countries or regions.
 
 To avoid confusing these links with broken ones, we mark them with the label `Geo-blocked`:

@@ -1,5 +1,8 @@
 # Stream Description Scheme
 
+<!-- @auto-generated locales:start -->
+<!-- @auto-generated locales:end -->
+
 For a stream to be approved, its description must follow this template:
 
 ```m3u
