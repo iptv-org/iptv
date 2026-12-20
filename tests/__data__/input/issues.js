@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     url: 'https://api.github.com/repos/iptv-org/iptv/issues/14140',
     repository_url: 'https://api.github.com/repos/iptv-org/iptv',
