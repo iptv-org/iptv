@@ -158,7 +158,7 @@ async function downloadData() {
     }
   }
 
-  multiBar.stop()
+  if (multiBar.isActive) multiBar.stop()
 }
 
 function searchChannels(query: string): Collection<sdk.Models.Channel> {
