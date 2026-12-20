@@ -1,23 +1,19 @@
-import { Storage, File } from '@freearhey/storage-js'
+import { BaseGenerator, BaseGeneratorProps } from './baseGenerator'
+import { Storage } from '@freearhey/storage-js'
 import { PUBLIC_DIR, EOL } from '../constants'
 import { Stream, Playlist } from '../models'
-import { Collection } from '@freearhey/core'
 import { Generator } from './generator'
 
-type IndexGeneratorProps = {
-  streams: Collection<Stream>
-  logFile: File
-}
+type IndexGeneratorProps = BaseGeneratorProps
 
-export class IndexGenerator implements Generator {
-  streams: Collection<Stream>
-  storage: Storage
-  logFile: File
+export class IndexGenerator extends BaseGenerator implements Generator {
+  constructor({ streams, logFile, locale }: IndexGeneratorProps) {
+    super()
 
-  constructor({ streams, logFile }: IndexGeneratorProps) {
     this.streams = streams.clone()
     this.storage = new Storage(PUBLIC_DIR)
     this.logFile = logFile
+    this.locale = locale
   }
 
   async generate(): Promise<void> {
@@ -35,10 +31,15 @@ export class IndexGenerator implements Generator {
       })
 
     const playlist = new Playlist(sfwStreams, { public: true, raw: false })
-    const filepath = 'index.m3u'
+    const filepath = this.getFilepath('index.m3u')
     await this.storage.save(filepath, playlist.toString())
     this.logFile.append(
-      JSON.stringify({ type: 'index', filepath, count: playlist.streams.count() }) + EOL
+      JSON.stringify({
+        locale: this.locale,
+        namespace: 'index',
+        filepath,
+        count: playlist.streams.count()
+      }) + EOL
     )
   }
 }

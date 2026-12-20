@@ -19,6 +19,7 @@ program
     (value: string) => parseInt(value),
     os.cpus().length
   )
+  .option('-o, --offline', 'Skip network requests')
   .option('-x, --proxy <url>', 'Use the specified proxy')
   .option(
     '-t, --timeout <number>',
@@ -45,7 +46,10 @@ async function main() {
   files = files.map((filepath: string) => getStoragePath(filepath, STREAMS_DIR))
   let streams = await parser.parse(files)
   streams = streams.map((stream: Stream) => {
-    stream.setGuides(data.guidesGroupedByStreamId.get(stream.getId()))
+    const streamId = stream.getId()
+    if (!streamId) return stream
+    const guides = data.guidesGroupedByStreamId.get(streamId) || []
+    stream.setGuides(guides)
     return stream
   })
 
@@ -84,32 +88,34 @@ async function main() {
     return stream
   })
 
-  logger.info('adding the missing quality...')
-  const progressBar = new cliProgress.SingleBar({
-    clearOnComplete: true,
-    format: '[{bar}] {percentage}% | {value}/{total}'
-  })
-  progressBar.start(streams.count(), 0)
-  await eachLimit(streams.all(), options.parallel, async (stream: Stream) => {
-    progressBar.increment()
-    if (stream.quality) return
-
-    const streamInfo = await getStreamInfo(stream.url, {
-      httpUserAgent: stream.user_agent,
-      httpReferrer: stream.referrer,
-      timeout: options.timeout,
-      proxy: options.proxy
+  if (!options.offline) {
+    logger.info('adding the missing quality...')
+    const progressBar = new cliProgress.SingleBar({
+      clearOnComplete: true,
+      format: '[{bar}] {percentage}% | {value}/{total}'
     })
+    progressBar.start(streams.count(), 0)
+    await eachLimit(streams.all(), options.parallel, async (stream: Stream) => {
+      progressBar.increment()
+      if (stream.quality) return
 
-    if (streamInfo) {
-      const height = streamInfo?.resolution?.height
+      const streamInfo = await getStreamInfo(stream.url, {
+        httpUserAgent: stream.user_agent,
+        httpReferrer: stream.referrer,
+        timeout: options.timeout,
+        proxy: options.proxy
+      })
 
-      if (height) {
-        stream.quality = `${height}p`
+      if (streamInfo) {
+        const height = streamInfo?.resolution?.height
+
+        if (height) {
+          stream.quality = `${height}p`
+        }
       }
-    }
-  })
-  progressBar.stop()
+    })
+    progressBar.stop()
+  }
 
   logger.info('sorting links...')
   streams = sortStreams(streams)

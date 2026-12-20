@@ -18,7 +18,9 @@ export class RegionsTable implements Table {
     const logsStorage = new Storage(LOGS_DIR)
     const generatorsLog = await logsStorage.load('generators.log')
     const parsed = parser.parse(generatorsLog)
-    const logRegions = parsed.filter((logItem: LogItem) => logItem.type === 'region')
+    const logRegions = parsed.filter(
+      (logItem: LogItem) => logItem.namespace === 'regions' && !logItem.locale
+    )
 
     let items = new Collection<ListItem>()
     data.regions.forEach((region: sdk.Models.Region) => {

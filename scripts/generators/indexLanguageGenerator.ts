@@ -1,24 +1,21 @@
-import { Storage, File } from '@freearhey/storage-js'
+import { BaseGenerator, BaseGeneratorProps } from './baseGenerator'
+import { Storage } from '@freearhey/storage-js'
 import { PUBLIC_DIR, EOL } from '../constants'
 import { Stream, Playlist } from '../models'
 import { Collection } from '@freearhey/core'
 import { Generator } from './generator'
 import * as sdk from '@iptv-org/sdk'
 
-type IndexLanguageGeneratorProps = {
-  streams: Collection<Stream>
-  logFile: File
-}
+type IndexLanguageGeneratorProps = BaseGeneratorProps
 
-export class IndexLanguageGenerator implements Generator {
-  streams: Collection<Stream>
-  storage: Storage
-  logFile: File
+export class IndexLanguageGenerator extends BaseGenerator implements Generator {
+  constructor({ streams, logFile, locale }: IndexLanguageGeneratorProps) {
+    super()
 
-  constructor({ streams, logFile }: IndexLanguageGeneratorProps) {
     this.streams = streams.clone()
     this.storage = new Storage(PUBLIC_DIR)
     this.logFile = logFile
+    this.locale = locale
   }
 
   async generate(): Promise<void> {
@@ -47,10 +44,15 @@ export class IndexLanguageGenerator implements Generator {
     })
 
     const playlist = new Playlist(groupedStreams, { public: true, raw: false })
-    const filepath = 'index.language.m3u'
+    const filepath = this.getFilepath('index.language.m3u')
     await this.storage.save(filepath, playlist.toString())
     this.logFile.append(
-      JSON.stringify({ type: 'index', filepath, count: playlist.streams.count() }) + EOL
+      JSON.stringify({
+        locale: this.locale,
+        namespace: 'index',
+        filepath,
+        count: playlist.streams.count()
+      }) + EOL
     )
   }
 }

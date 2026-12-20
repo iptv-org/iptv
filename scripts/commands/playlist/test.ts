@@ -72,7 +72,10 @@ async function main() {
   const files = program.args.length ? program.args : await rootStorage.list(`${STREAMS_DIR}/*.m3u`)
   streams = await parser.parse(files)
   streams = streams.map((stream: Stream) => {
-    stream.setGuides(data.guidesGroupedByStreamId.get(stream.getId()))
+    const streamId = stream.getId()
+    if (!streamId) return stream
+    const guides = data.guidesGroupedByStreamId.get(streamId) || []
+    stream.setGuides(guides)
     return stream
   })
 

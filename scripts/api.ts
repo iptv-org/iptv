@@ -1,72 +1,23 @@
-import { Collection, Dictionary } from '@freearhey/core'
+import { Storage } from '@freearhey/storage-js'
+import { Collection } from '@freearhey/core'
 import { DATA_DIR } from './constants'
 import cliProgress from 'cli-progress'
 import * as sdk from '@iptv-org/sdk'
 
-const data = {
-  categoriesKeyById: new Dictionary<sdk.Models.Category>(),
-  countriesKeyByCode: new Dictionary<sdk.Models.Country>(),
-  subdivisionsKeyByCode: new Dictionary<sdk.Models.Subdivision>(),
-  citiesKeyByCode: new Dictionary<sdk.Models.City>(),
-  regionsKeyByCode: new Dictionary<sdk.Models.Region>(),
-  languagesKeyByCode: new Dictionary<sdk.Models.Language>(),
-  channelsKeyById: new Dictionary<sdk.Models.Channel>(),
-  feedsKeyByStreamId: new Dictionary<sdk.Models.Feed>(),
-  feedsGroupedByChannel: new Dictionary<sdk.Models.Feed[]>(),
-  blocklistRecordsGroupedByChannel: new Dictionary<sdk.Models.BlocklistRecord[]>(),
-  guidesGroupedByStreamId: new Dictionary<sdk.Models.Guide[]>(),
-  categories: new Collection<sdk.Models.Category>(),
-  countries: new Collection<sdk.Models.Country>(),
-  subdivisions: new Collection<sdk.Models.Subdivision>(),
-  cities: new Collection<sdk.Models.City>(),
-  regions: new Collection<sdk.Models.Region>()
-}
-
 let searchIndex
+let data: sdk.Types.Store
 
 async function loadData() {
   const dataManager = new sdk.DataManager({ dataDir: DATA_DIR })
   await dataManager.loadFromDisk()
   dataManager.processData()
 
-  const {
-    channels,
-    feeds,
-    categories,
-    languages,
-    countries,
-    subdivisions,
-    cities,
-    regions,
-    blocklist,
-    guides
-  } = dataManager.getProcessedData()
+  data = dataManager.getProcessedData()
 
-  const searchableData = channels.map((channel: sdk.Models.Channel) => channel.getSearchable())
+  const searchableData = sdk.store.channels.map((channel: sdk.Models.Channel) =>
+    channel.getSearchable()
+  )
   searchIndex = sdk.SearchEngine.createIndex<sdk.Types.ChannelSearchableData>(searchableData.all())
-
-  data.categoriesKeyById = categories.keyBy((category: sdk.Models.Category) => category.id)
-  data.countriesKeyByCode = countries.keyBy((country: sdk.Models.Country) => country.code)
-  data.subdivisionsKeyByCode = subdivisions.keyBy(
-    (subdivision: sdk.Models.Subdivision) => subdivision.code
-  )
-  data.citiesKeyByCode = cities.keyBy((city: sdk.Models.City) => city.code)
-  data.regionsKeyByCode = regions.keyBy((region: sdk.Models.Region) => region.code)
-  data.languagesKeyByCode = languages.keyBy((language: sdk.Models.Language) => language.code)
-  data.channelsKeyById = channels.keyBy((channel: sdk.Models.Channel) => channel.id)
-  data.feedsKeyByStreamId = feeds.keyBy((feed: sdk.Models.Feed) => feed.getStreamId())
-  data.feedsGroupedByChannel = feeds.groupBy((feed: sdk.Models.Feed) => feed.channel)
-  data.blocklistRecordsGroupedByChannel = blocklist.groupBy(
-    (blocklistRecord: sdk.Models.BlocklistRecord) => blocklistRecord.channel
-  )
-  data.guidesGroupedByStreamId = guides
-    .filter((guide: sdk.Models.Guide) => !!guide.sources.length)
-    .groupBy((guide: sdk.Models.Guide) => guide.getStreamId())
-  data.categories = categories
-  data.countries = countries
-  data.subdivisions = subdivisions
-  data.cities = cities
-  data.regions = regions
 }
 
 async function downloadData() {
@@ -87,6 +38,7 @@ async function downloadData() {
     'feeds',
     'guides',
     'languages',
+    'locales',
     'logos',
     'regions',
     'streams',
@@ -104,7 +56,7 @@ async function downloadData() {
       const barsize = options.barsize || 40
       const percent = (params.progress * 100).toFixed(2)
       const speed = payload.speed ? formatBytes(payload.speed) + '/s' : 'N/A'
-      const total = formatBytes(params.total)
+      const total = payload.bytes || formatBytes(params.total)
       const completeSize = Math.round(params.progress * barsize)
       const incompleteSize = barsize - completeSize
       const bar =
@@ -135,13 +87,78 @@ async function downloadData() {
   }
 
   const results = await Promise.allSettled(requests)
-
   results.forEach((result, index) => {
     if (result.status === 'fulfilled') return
 
     console.error(`Failed to download ${files[index]}.json: ${result.reason}`)
     process.exitCode = 1
   })
+
+  const dataStorage = new Storage(DATA_DIR)
+  if (await dataStorage.exists('locales.json')) {
+    const rawLocales = await dataStorage.load('locales.json')
+    const locales = JSON.parse(rawLocales) as { code: string; namespaces?: string[] }[]
+
+    const allLocaleRequests: Promise<unknown>[] = []
+    const allLocaleFiles: string[] = []
+
+    for (const locale of locales) {
+      if (!locale.namespaces?.length) continue
+
+      const namespaces = locale.namespaces
+      let completed = 0
+      const loadedByFile = new Array<number>(namespaces.length).fill(0)
+      const ratesByFile = new Array<number>(namespaces.length).fill(0)
+
+      const localeBar = multiBar.create(namespaces.length, 0, {
+        filename: `locales/${locale.code}/*`,
+        bytes: '0 B',
+        speed: 0
+      })
+
+      namespaces.forEach((ns, idx) => {
+        const basename = `locales/${locale.code}/${ns}`
+        allLocaleFiles.push(basename)
+
+        const request = dataManager
+          .downloadFileToDisk(basename, {
+            onDownloadProgress({ loaded, rate }) {
+              loadedByFile[idx] = loaded
+              ratesByFile[idx] = rate || 0
+              const totalLoaded = loadedByFile.reduce((sum, b) => sum + b, 0)
+              const totalRate = ratesByFile.reduce((sum, r) => sum + r, 0)
+              localeBar.update(completed, {
+                bytes: formatBytes(totalLoaded),
+                speed: totalRate
+              })
+            }
+          })
+          .then(() => {
+            completed++
+            ratesByFile[idx] = 0
+            const totalLoaded = loadedByFile.reduce((sum, b) => sum + b, 0)
+            localeBar.update(completed, {
+              bytes: formatBytes(totalLoaded),
+              speed: 0
+            })
+          })
+
+        allLocaleRequests.push(request)
+      })
+    }
+
+    if (allLocaleRequests.length > 0) {
+      const localeResults = await Promise.allSettled(allLocaleRequests)
+      localeResults.forEach((result, index) => {
+        if (result.status === 'fulfilled') return
+
+        console.error(`Failed to download ${allLocaleFiles[index]}.json: ${result.reason}`)
+        process.exitCode = 1
+      })
+    }
+  }
+
+  multiBar.stop()
 }
 
 function searchChannels(query: string): Collection<sdk.Models.Channel> {

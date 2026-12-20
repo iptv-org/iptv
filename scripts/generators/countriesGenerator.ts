@@ -1,27 +1,26 @@
-import { Storage, File } from '@freearhey/storage-js'
+import { BaseGenerator, type BaseGeneratorProps } from './baseGenerator'
+import { Storage } from '@freearhey/storage-js'
 import { PUBLIC_DIR, EOL } from '../constants'
 import { Stream, Playlist } from '../models'
 import { Collection } from '@freearhey/core'
 import { Generator } from './generator'
 import * as sdk from '@iptv-org/sdk'
 
-type CountriesGeneratorProps = {
-  streams: Collection<Stream>
+type CountriesGeneratorProps = BaseGeneratorProps & {
   countries: Collection<sdk.Models.Country>
-  logFile: File
 }
 
-export class CountriesGenerator implements Generator {
-  streams: Collection<Stream>
+export class CountriesGenerator extends BaseGenerator implements Generator {
   countries: Collection<sdk.Models.Country>
-  storage: Storage
-  logFile: File
 
-  constructor({ streams, countries, logFile }: CountriesGeneratorProps) {
+  constructor({ streams, countries, logFile, locale }: CountriesGeneratorProps) {
+    super()
+
     this.streams = streams.clone()
     this.countries = countries
     this.storage = new Storage(PUBLIC_DIR)
     this.logFile = logFile
+    this.locale = locale
   }
 
   async generate(): Promise<void> {
@@ -42,10 +41,15 @@ export class CountriesGenerator implements Generator {
       const countryStreams = streamsGroupedByCountryCode[countryCode]
 
       const playlist = new Playlist(countryStreams, { public: true, raw: false })
-      const filepath = `countries/${countryCode.toLowerCase()}.m3u`
+      const filepath = this.getFilepath(`countries/${countryCode.toLowerCase()}.m3u`)
       await this.storage.save(filepath, playlist.toString())
       this.logFile.append(
-        JSON.stringify({ type: 'country', filepath, count: playlist.streams.count() }) + EOL
+        JSON.stringify({
+          locale: this.locale,
+          namespace: 'countries',
+          filepath,
+          count: playlist.streams.count()
+        }) + EOL
       )
     }
 
@@ -54,11 +58,12 @@ export class CountriesGenerator implements Generator {
       public: true,
       displayUniqueName: true
     })
-    const internationalFilepath = 'countries/int.m3u'
+    const internationalFilepath = this.getFilepath('countries/int.m3u')
     await this.storage.save(internationalFilepath, internationalPlaylist.toString())
     this.logFile.append(
       JSON.stringify({
-        type: 'country',
+        locale: this.locale,
+        namespace: 'countries',
         filepath: internationalFilepath,
         count: internationalPlaylist.streams.count()
       }) + EOL
@@ -68,11 +73,12 @@ export class CountriesGenerator implements Generator {
       stream.getBroadcastAreaCodes().isEmpty()
     )
     const undefinedPlaylist = new Playlist(undefinedStreams, { public: true, raw: false })
-    const undefinedFilepath = 'countries/undefined.m3u'
+    const undefinedFilepath = this.getFilepath('countries/undefined.m3u')
     await this.storage.save(undefinedFilepath, undefinedPlaylist.toString())
     this.logFile.append(
       JSON.stringify({
-        type: 'country',
+        locale: this.locale,
+        namespace: 'countries',
         filepath: undefinedFilepath,
         count: undefinedPlaylist.streams.count()
       }) + EOL

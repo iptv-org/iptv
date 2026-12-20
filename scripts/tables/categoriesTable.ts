@@ -15,7 +15,7 @@ export class CategoriesTable implements Table {
     let items = new Collection<HTMLTableItem>()
     parser
       .parse(generatorsLog)
-      .filter((logItem: LogItem) => logItem.type === 'category')
+      .filter((logItem: LogItem) => logItem.namespace === 'categories' && !logItem.locale)
       .forEach((logItem: LogItem) => {
         if (logItem.filepath.includes('undefined')) {
           items.add([

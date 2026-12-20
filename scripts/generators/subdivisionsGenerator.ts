@@ -1,27 +1,26 @@
-import { Storage, File } from '@freearhey/storage-js'
+import { BaseGenerator, BaseGeneratorProps } from './baseGenerator'
+import { Storage } from '@freearhey/storage-js'
 import { PUBLIC_DIR, EOL } from '../constants'
 import { Stream, Playlist } from '../models'
 import { Collection } from '@freearhey/core'
 import { Generator } from './generator'
 import * as sdk from '@iptv-org/sdk'
 
-type SubdivisionsGeneratorProps = {
-  streams: Collection<Stream>
+type SubdivisionsGeneratorProps = BaseGeneratorProps & {
   subdivisions: Collection<sdk.Models.Subdivision>
-  logFile: File
 }
 
-export class SubdivisionsGenerator implements Generator {
-  streams: Collection<Stream>
+export class SubdivisionsGenerator extends BaseGenerator implements Generator {
   subdivisions: Collection<sdk.Models.Subdivision>
-  storage: Storage
-  logFile: File
 
-  constructor({ streams, subdivisions, logFile }: SubdivisionsGeneratorProps) {
+  constructor({ streams, subdivisions, logFile, locale }: SubdivisionsGeneratorProps) {
+    super()
+
     this.streams = streams.clone()
     this.subdivisions = subdivisions
     this.storage = new Storage(PUBLIC_DIR)
     this.logFile = logFile
+    this.locale = locale
   }
 
   async generate(): Promise<void> {
@@ -42,10 +41,15 @@ export class SubdivisionsGenerator implements Generator {
       const subdivisionStreams = streamsGroupedBySubdivisionCode[subdivisionCode]
 
       const playlist = new Playlist(subdivisionStreams, { public: true, raw: false })
-      const filepath = `subdivisions/${subdivisionCode.toLowerCase()}.m3u`
+      const filepath = this.getFilepath(`subdivisions/${subdivisionCode.toLowerCase()}.m3u`)
       await this.storage.save(filepath, playlist.toString())
       this.logFile.append(
-        JSON.stringify({ type: 'subdivision', filepath, count: playlist.streams.count() }) + EOL
+        JSON.stringify({
+          locale: this.locale,
+          namespace: 'subdivisions',
+          filepath,
+          count: playlist.streams.count()
+        }) + EOL
       )
     }
   }

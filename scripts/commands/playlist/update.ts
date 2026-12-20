@@ -83,7 +83,10 @@ async function loadStreams() {
 
   streams = await parser.parse(files)
   streams = streams.map((stream: Stream) => {
-    stream.setGuides(apiData.guidesGroupedByStreamId.get(stream.getId()))
+    const streamId = stream.getId()
+    if (!streamId) return stream
+    const guides = apiData.guidesGroupedByStreamId.get(streamId) || []
+    stream.setGuides(guides)
     return stream
   })
 }
@@ -169,7 +172,11 @@ async function editStream(issue: Issue) {
   const previousFilepath = stream.getFilepath()
   stream.updateWithIssue(data)
 
-  stream.setGuides(apiData.guidesGroupedByStreamId.get(stream.getId()))
+  const streamId = stream.getId()
+  if (streamId) {
+    const guides = apiData.guidesGroupedByStreamId.get(streamId) || []
+    stream.setGuides(guides)
+  }
 
   const errors = new Collection<Error>()
   errors.concat(stream.validate())
@@ -277,7 +284,11 @@ async function addStream(issue: Issue) {
 
   stream.updateTitle().updateFilepath()
 
-  stream.setGuides(apiData.guidesGroupedByStreamId.get(stream.getId()))
+  const newStreamId = stream.getId()
+  if (newStreamId) {
+    const guides = apiData.guidesGroupedByStreamId.get(newStreamId) || []
+    stream.setGuides(guides)
+  }
 
   streams.add(stream)
 

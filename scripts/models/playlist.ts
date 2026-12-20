@@ -5,6 +5,7 @@ import { Stream } from '../models'
 export type PlaylistOptions = {
   public?: boolean
   raw?: boolean
+  displayUniqueName?: boolean
 }
 
 export class Playlist {
