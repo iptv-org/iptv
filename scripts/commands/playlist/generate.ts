@@ -134,6 +134,7 @@ async function main() {
       locale: locale.code
     }).generate()
     await new RegionsGenerator({ streams, regions, logFile, locale: locale.code }).generate()
+    await new SourcesGenerator({ streams, logFile, locale: locale.code }).generate()
     await new IndexCategoryGenerator({ streams, logFile, locale: locale.code }).generate()
     await new IndexCountryGenerator({ streams, logFile, locale: locale.code }).generate()
     await new IndexLanguageGenerator({ streams, logFile, locale: locale.code }).generate()
