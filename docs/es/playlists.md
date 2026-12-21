@@ -1497,7 +1497,7 @@ Listas de reproducción en las que los canales están agrupados por fuente de tr
 <summary>Expandir</summary>
 <br>
 
-Para usar la lista de reproducción, simplemente reemplaza `<FILENAME>` en el enlace de abajo con el nombre de uno de los archivos en la carpeta [./streams](streams).
+Para usar la lista de reproducción, simplemente reemplaza `<FILENAME>` en el enlace de abajo con el nombre de uno de los archivos en la carpeta [streams](/streams).
 
 <!-- @auto-generated playlists/sources/url:start -->
 

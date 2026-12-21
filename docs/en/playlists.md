@@ -1497,7 +1497,7 @@ Playlists in which channels are grouped by broadcast source.
 <summary>Expand</summary>
 <br>
 
-To use the playlist, simply replace `<FILENAME>` in the link below with the name of one of the files in the [./streams](streams) folder.
+To use the playlist, simply replace `<FILENAME>` in the link below with the name of one of the files in the [streams](/streams) folder.
 
 <!-- @auto-generated playlists/sources/url:start -->
 
