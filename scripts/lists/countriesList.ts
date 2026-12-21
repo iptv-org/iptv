@@ -13,18 +13,22 @@ export class CountriesList implements List {
     const generatorsLog = await logsStorage.load('generators.log')
     const parsed = parser.parse(generatorsLog)
 
-    const localePath = locale === 'en' ? '' : `/locales/${locale}`
-    const baseUrl = `${GH_PAGES_URL}${localePath}`
+    const findLogItem = (namespace: string, relFilepath: string): LogItem | undefined => {
+      if (locale !== 'en') {
+        const localized = parsed.find(
+          (logItem: LogItem) =>
+            logItem.namespace === namespace &&
+            logItem.locale === locale &&
+            logItem.filepath.endsWith(`/${relFilepath}`)
+        )
+        if (localized) return localized
+      }
 
-    const logCountries = parsed.filter(
-      (logItem: LogItem) => logItem.namespace === 'countries' && !logItem.locale
-    )
-    const logSubdivisions = parsed.filter(
-      (logItem: LogItem) => logItem.namespace === 'subdivisions' && !logItem.locale
-    )
-    const logCities = parsed.filter(
-      (logItem: LogItem) => logItem.namespace === 'cities' && !logItem.locale
-    )
+      return parsed.find(
+        (logItem: LogItem) =>
+          logItem.namespace === namespace && !logItem.locale && logItem.filepath === relFilepath
+      )
+    }
 
     let items = new Collection<ListItem>()
     data.countries.forEach((country: sdk.Models.Country) => {
@@ -33,20 +37,15 @@ export class CountriesList implements List {
         lng: locale,
         defaultValue: country.name
       })
-      const countriesLogItem = logCountries.find(
-        (logItem: LogItem) => logItem.filepath === `countries/${countryCode.toLowerCase()}.m3u`
-      )
+      const countryRelPath = `countries/${countryCode.toLowerCase()}.m3u`
+      const countriesLogItem = findLogItem('countries', countryRelPath)
 
       const countryItem: ListItem = {
         index: countryName,
-        count: 0,
-        link: `${baseUrl}/countries/${countryCode.toLowerCase()}.m3u`,
+        count: countriesLogItem ? countriesLogItem.count : 0,
+        link: `${GH_PAGES_URL}/${countriesLogItem ? countriesLogItem.filepath : countryRelPath}`,
         name: `${country.flag} ${countryName}`,
         children: new Collection<ListItem>()
-      }
-
-      if (countriesLogItem) {
-        countryItem.count = countriesLogItem.count
       }
 
       const countrySubdivisions = data.subdivisions.filter(
@@ -63,28 +62,22 @@ export class CountriesList implements List {
             lng: locale,
             defaultValue: subdivision.name
           })
-          const subdivisionsLogItem = logSubdivisions.find(
-            (logItem: LogItem) =>
-              logItem.filepath === `subdivisions/${subdivisionCode.toLowerCase()}.m3u`
-          )
+          const subdivisionRelPath = `subdivisions/${subdivisionCode.toLowerCase()}.m3u`
+          const subdivisionsLogItem = findLogItem('subdivisions', subdivisionRelPath)
 
           const subdivisionItem: ListItem = {
             index: subdivisionName,
             name: subdivisionName,
-            count: 0,
-            link: `${baseUrl}/subdivisions/${subdivisionCode.toLowerCase()}.m3u`,
+            count: subdivisionsLogItem ? subdivisionsLogItem.count : 0,
+            link: `${GH_PAGES_URL}/${
+              subdivisionsLogItem ? subdivisionsLogItem.filepath : subdivisionRelPath
+            }`,
             children: new Collection<ListItem>()
-          }
-
-          if (subdivisionsLogItem) {
-            subdivisionItem.count = subdivisionsLogItem.count
           }
 
           countryCities.forEach((city: sdk.Models.City) => {
             if (city.subdivision !== subdivisionCode) return
-            const citiesLogItem = logCities.find(
-              (logItem: LogItem) => logItem.filepath === `cities/${city.code.toLowerCase()}.m3u`
-            )
+            const citiesLogItem = findLogItem('cities', `cities/${city.code.toLowerCase()}.m3u`)
 
             if (!citiesLogItem) return
 
@@ -97,7 +90,7 @@ export class CountriesList implements List {
               index: cityName,
               name: cityName,
               count: citiesLogItem.count,
-              link: `${baseUrl}/${citiesLogItem.filepath}`,
+              link: `${GH_PAGES_URL}/${citiesLogItem.filepath}`,
               children: new Collection<ListItem>()
             })
           })
@@ -108,9 +101,7 @@ export class CountriesList implements List {
         })
       } else if (countryCities.isNotEmpty()) {
         countryCities.forEach((city: sdk.Models.City) => {
-          const citiesLogItem = logCities.find(
-            (logItem: LogItem) => logItem.filepath === `cities/${city.code.toLowerCase()}.m3u`
-          )
+          const citiesLogItem = findLogItem('cities', `cities/${city.code.toLowerCase()}.m3u`)
 
           if (!citiesLogItem) return
 
@@ -123,7 +114,7 @@ export class CountriesList implements List {
             index: cityName,
             name: cityName,
             count: citiesLogItem.count,
-            link: `${baseUrl}/${citiesLogItem.filepath}`,
+            link: `${GH_PAGES_URL}/${citiesLogItem.filepath}`,
             children: new Collection<ListItem>()
           })
         })
@@ -134,9 +125,7 @@ export class CountriesList implements List {
       }
     })
 
-    const internationalLogItem = logCountries.find(
-      (logItem: LogItem) => logItem.filepath === 'countries/int.m3u'
-    )
+    const internationalLogItem = findLogItem('countries', 'countries/int.m3u')
 
     if (internationalLogItem) {
       const intlLabel = data.i18n.t('International', { lng: locale, defaultValue: 'International' })
@@ -144,14 +133,12 @@ export class CountriesList implements List {
         index: 'ZZ',
         name: `🌐 ${intlLabel}`,
         count: internationalLogItem.count,
-        link: `${baseUrl}/${internationalLogItem.filepath}`,
+        link: `${GH_PAGES_URL}/${internationalLogItem.filepath}`,
         children: new Collection<ListItem>()
       })
     }
 
-    const undefinedLogItem = logCountries.find(
-      (logItem: LogItem) => logItem.filepath === 'countries/undefined.m3u'
-    )
+    const undefinedLogItem = findLogItem('countries', 'countries/undefined.m3u')
 
     if (undefinedLogItem) {
       const undefinedLabel = data.i18n.t('Undefined', { lng: locale, defaultValue: 'Undefined' })
@@ -159,7 +146,7 @@ export class CountriesList implements List {
         index: 'ZZZ',
         name: undefinedLabel,
         count: undefinedLogItem.count,
-        link: `${baseUrl}/${undefinedLogItem.filepath}`,
+        link: `${GH_PAGES_URL}/${undefinedLogItem.filepath}`,
         children: new Collection<ListItem>()
       })
     }

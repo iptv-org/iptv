@@ -11,40 +11,53 @@ export class CategoriesTable implements List {
     const parser = new LogParser()
     const logsStorage = new Storage(LOGS_DIR)
     const generatorsLog = await logsStorage.load('generators.log')
+    const parsed = parser.parse(generatorsLog)
 
-    const localePath = locale === 'en' ? '' : `/locales/${locale}`
+    const rootCategories = parsed.filter(
+      (logItem: LogItem) => logItem.namespace === 'categories' && !logItem.locale
+    )
+    const localeCategories =
+      locale === 'en'
+        ? []
+        : parsed.filter(
+            (logItem: LogItem) => logItem.namespace === 'categories' && logItem.locale === locale
+          )
 
     let items = new Collection<ListItem>()
-    parser
-      .parse(generatorsLog)
-      .filter((logItem: LogItem) => logItem.namespace === 'categories' && !logItem.locale)
-      .forEach((logItem: LogItem) => {
-        if (logItem.filepath.includes('undefined')) {
-          items.add({
-            index: 'ZZ',
-            name: data.i18n.t('Undefined', { lng: locale }),
-            count: logItem.count,
-            link: `<code>${GH_PAGES_URL}${localePath}/${logItem.filepath}</code>`
-          })
+    rootCategories.forEach((rootItem: LogItem) => {
+      const targetItem =
+        localeCategories.find((item: LogItem) => item.filepath.endsWith(`/${rootItem.filepath}`)) ||
+        rootItem
 
-          return
-        }
-
-        const file = new File(logItem.filepath)
-        const categoryId = file.name()
-        const category: sdk.Models.Category | undefined = data.categoriesKeyById.get(categoryId)
-
-        if (!category) return
-
-        const categoryName = data.i18n.t(`categories:${category.id}/name`, { lng: locale })
-
+      if (rootItem.filepath.includes('undefined')) {
         items.add({
-          index: categoryName,
-          name: categoryName,
-          count: logItem.count,
-          link: `<code>${GH_PAGES_URL}${localePath}/${logItem.filepath}</code>`
+          index: 'ZZ',
+          name: data.i18n.t('Undefined', { lng: locale }),
+          count: targetItem.count,
+          link: `<code>${GH_PAGES_URL}/${targetItem.filepath}</code>`
         })
+
+        return
+      }
+
+      const file = new File(rootItem.filepath)
+      const categoryId = file.name()
+      const category: sdk.Models.Category | undefined = data.categoriesKeyById.get(categoryId)
+
+      if (!category) return
+
+      const categoryName = data.i18n.t(`categories:${category.id}/name`, {
+        lng: locale,
+        defaultValue: category.name
       })
+
+      items.add({
+        index: categoryName,
+        name: categoryName,
+        count: targetItem.count,
+        link: `<code>${GH_PAGES_URL}/${targetItem.filepath}</code>`
+      })
+    })
 
     items = items.sortBy((item: ListItem) => item.index)
 
