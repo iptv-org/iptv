@@ -37,7 +37,7 @@ Since these playlists are processed primarily using scripts, we need to follow a
 
 Unlike internal playlists, these playlists are created specifically for regular users.
 
-They are generated automatically using the [playlist:generate](./scripts.md#playlistgenerate) script every day at 00:00 UTC and then placed in a separate branch of [gh-pages](https://github.com/iptv-org/iptv/tree/gh-pages).
+They are generated automatically using the [playlist:generate](./scripts.md#playlistgenerate) script every day at 00:00 and 12:00 UTC and then placed in a separate branch of [gh-pages](https://github.com/iptv-org/iptv/tree/gh-pages).
 
 The links in these playlists are organized solely based on the channel's description in our [database](https://github.com/iptv-org/database). For example, if a channel's broadcast area is listed as `c/IT`, the link to its stream will automatically be placed in the `countries/it.m3u` file.
 

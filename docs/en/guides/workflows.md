@@ -17,7 +17,7 @@ Sequentially runs the `api:load`, `playlist:format`, `playlist:lint`, and `playl
 
 ## update
 
-Runs every day at 0:00 UTC. It sequentially executes the `api:load`, `playlist:update`, `playlist:lint`, `playlist:validate`, `playlist:generate`, `playlist:export`, and `docs:update` scripts, then automatically deploys the updated files if successful.
+Runs every day at 0:00 and 12:00 UTC. It sequentially executes the `api:load`, `playlist:update`, `playlist:lint`, `playlist:validate`, `playlist:generate`, `playlist:export`, and `docs:update` scripts, then automatically deploys the updated files if successful.
 
 ## validate_discussion
 
