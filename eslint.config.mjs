@@ -1,4 +1,5 @@
 import typescriptEslint from '@typescript-eslint/eslint-plugin'
+import eslintConfigPrettier from 'eslint-config-prettier'
 import stylistic from '@stylistic/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
 import { FlatCompat } from '@eslint/eslintrc'
@@ -52,5 +53,7 @@ export default [
 
   {
     ignores: ['tests/__data__/**']
-  }
+  },
+
+  eslintConfigPrettier
 ]
