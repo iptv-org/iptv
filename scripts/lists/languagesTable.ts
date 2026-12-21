@@ -36,9 +36,11 @@ export class LanguagesTable implements List {
 
         if (!language) return
 
+        const languageName = data.i18n.t(`languages:${language.code}/name`, { lng: locale })
+
         items.add({
-          index: language.name,
-          name: language.name,
+          index: languageName,
+          name: languageName,
           count: logItem.count,
           link: `<code>${GH_PAGES_URL}${localePath}/${logItem.filepath}</code>`
         })
