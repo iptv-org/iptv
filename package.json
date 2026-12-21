@@ -1,5 +1,6 @@
 {
   "name": "iptv",
+  "type": "module",
   "scripts": {
     "act:check": "gh act pull_request -W .github/workflows/check.yml",
     "act:format": "gh act workflow_dispatch -W .github/workflows/format.yml",
@@ -8,6 +9,7 @@
     "act:validate_issue": "gh act issues -W .github/workflows/validate_issue.yml",
     "act:validate_label": "gh act issues -W .github/workflows/validate_label.yml",
     "api:load": "tsx scripts/commands/api/load.ts",
+    "docs:update": "tsx scripts/commands/docs/update.ts",
     "issue:validate": "tsx scripts/commands/issue/validate.ts",
     "discussion:validate": "tsx scripts/commands/discussion/validate.ts",
     "playlist:format": "tsx scripts/commands/playlist/format.ts",
@@ -18,7 +20,6 @@
     "playlist:test": "tsx scripts/commands/playlist/test.ts",
     "playlist:edit": "tsx scripts/commands/playlist/edit.ts",
     "playlist:export": "tsx scripts/commands/playlist/export.ts",
-    "readme:update": "tsx scripts/commands/readme/update.ts",
     "report:create": "tsx scripts/commands/report/create.ts",
     "lint": "npx eslint \"scripts/**/*.{ts,js}\" \"tests/**/*.{ts,js}\"",
     "test": "npx vitest run --no-file-parallelism",

@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     number: 19956,
     body: '### Stream ID (required)\r\n\r\nCNBCe.tr@SD\r\n\r\n### Notes\r\n\r\n_No response_',

@@ -141,12 +141,12 @@ export async function getStreamInfo(
   if (TESTING) {
     if (url.includes('.m3u8')) {
       data = fs.readFileSync(
-        path.resolve(__dirname, '../tests/__data__/input/playlist_update/playlist.m3u8'),
+        path.resolve(import.meta.dirname, '../tests/__data__/input/playlist_update/playlist.m3u8'),
         'utf8'
       )
     } else if (url.includes('.mpd')) {
       data = fs.readFileSync(
-        path.resolve(__dirname, '../tests/__data__/input/playlist_update/manifest.mpd'),
+        path.resolve(import.meta.dirname, '../tests/__data__/input/playlist_update/manifest.mpd'),
         'utf8'
       )
     }
