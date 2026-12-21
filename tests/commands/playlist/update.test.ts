@@ -16,7 +16,7 @@ describe('playlist:update', () => {
   it('keeps the main feed in the stream ID when an edit gives only the channel ID', () => {
     execSync(`${ENV_VAR} npm run playlist:update --silent`, { encoding: 'utf8' })
 
-    expect(content('tests/__data__/output/streams/uk.m3u')).toContain(
+    expect(content('tests/__data__/output/streams/uk.m3u'), 'uk.m3u').toContain(
       '#EXTINF:-1 tvg-id="BBCNews.uk@SD",BBC News (720p) [Not 24/7]'
     )
   })
@@ -39,12 +39,12 @@ describe('playlist:update', () => {
       })
 
     files.forEach(filepath => {
-      expect(content(`tests/__data__/output/streams/${filepath}`)).toBe(
+      expect(content(`tests/__data__/output/streams/${filepath}`), filepath).toBe(
         content(`tests/__data__/expected/playlist_update/streams/${filepath}`)
       )
     })
 
-    expect(content('tests/__data__/output/logs/playlist_update.log')).toBe(
+    expect(content('tests/__data__/output/logs/playlist_update.log'), 'playlist_update.log').toBe(
       content('tests/__data__/expected/playlist_update/playlist_update.log')
     )
   })
