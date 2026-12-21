@@ -2,7 +2,7 @@
 
 <!-- @auto-generated locales:start -->
 
-**English** • [Español](../es/playlists.md)
+**English** • [Español](../es/playlists.md) • [Français](../fr/playlists.md)
 
 <!-- @auto-generated locales:end -->
 
