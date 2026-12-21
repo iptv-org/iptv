@@ -71,8 +71,8 @@ https://iptv-org.github.io/iptv/locales/es/index.language.m3u
 <!-- @auto-generated playlists/languages/list:start -->
 
 <tr><td>Catalan</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/cat.m3u</code></td></tr>
-<tr><td>English</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/eng.m3u</code></td></tr>
 <tr><td>French</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/fra.m3u</code></td></tr>
+<tr><td>Ingles</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/eng.m3u</code></td></tr>
 <tr><td>Russian</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/rus.m3u</code></td></tr>
 <tr><td>Undefined</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/undefined.m3u</code></td></tr>
 
