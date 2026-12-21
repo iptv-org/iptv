@@ -65,6 +65,20 @@ The channel will also be added to our [blocklist](https://github.com/iptv-org/da
 
 **IMPORTANT:** We only accept removal requests from channel owners and their official representatives. All other requests will be closed immediately.
 
+### How to translate documentation into another language?
+
+To add a new translation, simply create a new folder in [docs/](/docs) with the desired locale in the name and at least one `readme.md` file. Like this:
+
+```
+docs/
+  └─ fr/
+      └─ readme.md
+```
+
+The list of categories, languages, countries, subdivisions, cities and regions for each language in `docs/*/playlists.md` is automatically downloaded from the [iptv-org/database](https://github.com/iptv-org/database/tree/master/locales) with every update.
+
+Links to other translations in each file are also updated automatically.
+
 ## Project Structure
 
 - `.github/`
@@ -72,12 +86,9 @@ The channel will also be added to our [blocklist](https://github.com/iptv-org/da
   - `ISSUE_TEMPLATE/`: Contains issue templates for the repository.
   - `workflows/`: Contains [GitHub Actions](https://docs.github.com/en/actions/quickstart) workflows. See [Workflows](./docs/en/guides/workflows.md).
   - `CODE_OF_CONDUCT.md`: Rules you shouldn't break if you don't want to get banned.
-- `.readme/`
-  - `preview.png`: Image displayed in the `README.md`.
-  - `template.md`: Template configuration for `PLAYLISTS.md`.
+- `docs/`: Contains project documentation in various languages.
 - `scripts/`: Contains internal utility scripts used in the repository. See [Scripts](./docs/en/guides/scripts.md).
 - `streams/`: Contains internal playlists with all streams. See [Playlists](./docs/en/guides/playlists.md).
 - `tests/`: Contains test suites to validate project scripts.
 - `CONTRIBUTING.md`: The file you are currently reading.
-- `PLAYLISTS.md`: Automatically updated list of available playlists.
 - `README.md`: Project description and documentation overview.
