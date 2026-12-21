@@ -163,7 +163,7 @@ async function editStream(issue: Issue) {
   if (streamId && !data.isDeleted('stream_id')) {
     const [, feedId] = streamId.split('@')
     if (!feedId) {
-      log.error(`The request is missing a feed ID`)
+      log.error('The request is missing a feed ID')
       skippedIssues.add(issue)
       return
     }
@@ -233,7 +233,7 @@ async function addStream(issue: Issue) {
   const streamId = data.getString('stream_id') || ''
   const [channelId, feedId] = streamId.split('@')
   if (!feedId) {
-    log.error(`The request is missing a feed ID`)
+    log.error('The request is missing a feed ID')
     skippedIssues.add(issue)
     return
   }
