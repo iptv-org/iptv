@@ -16,13 +16,13 @@ Listas de reproducción en las que los canales están agrupados por categoría.
 <summary>Expandir</summary>
 <br>
 
-<!-- @auto-generated playlists/categories/url:start -->
+<!-- @auto-generated playlists/categories/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/locales/es/index.category.m3u
 ```
 
-<!-- @auto-generated playlists/categories/url:end -->
+<!-- @auto-generated playlists/categories/index:end -->
 
 Lo mismo, pero dividido en archivos separados:
 
@@ -80,13 +80,13 @@ Listas de reproducción en las que los canales están agrupados por el idioma en
 <summary>Expandir</summary>
 <br>
 
-<!-- @auto-generated playlists/languages/url:start -->
+<!-- @auto-generated playlists/languages/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/locales/es/index.language.m3u
 ```
 
-<!-- @auto-generated playlists/languages/url:end -->
+<!-- @auto-generated playlists/languages/index:end -->
 
 Lo mismo, pero dividido en archivos separados:
 
@@ -328,13 +328,13 @@ Listas de reproducción en las que los canales están agrupados por área de tra
 
 #### Countries
 
-<!-- @auto-generated playlists/countries/url:start -->
+<!-- @auto-generated playlists/countries/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/locales/es/index.country.m3u
 ```
 
-<!-- @auto-generated playlists/countries/url:end -->
+<!-- @auto-generated playlists/countries/index:end -->
 
 Lo mismo, pero dividido en archivos separados:
 
@@ -1499,13 +1499,13 @@ Listas de reproducción en las que los canales están agrupados por fuente de tr
 
 Para usar la lista de reproducción, simplemente reemplaza `<FILENAME>` en el enlace de abajo con el nombre de uno de los archivos en la carpeta [streams](/streams).
 
-<!-- @auto-generated playlists/sources/url:start -->
+<!-- @auto-generated playlists/sources/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/locales/es/sources/<FILENAME>.m3u
 ```
 
-<!-- @auto-generated playlists/sources/url:end -->
+<!-- @auto-generated playlists/sources/index:end -->
 
 </details>
 

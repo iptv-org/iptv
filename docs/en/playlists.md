@@ -16,13 +16,13 @@ Playlists in which channels are grouped by category.
 <summary>Expand</summary>
 <br>
 
-<!-- @auto-generated playlists/categories/url:start -->
+<!-- @auto-generated playlists/categories/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.category.m3u
 ```
 
-<!-- @auto-generated playlists/categories/url:end -->
+<!-- @auto-generated playlists/categories/index:end -->
 
 Same thing, but split up into separate files:
 
@@ -80,13 +80,13 @@ Playlists in which channels are grouped by the language in which they are broadc
 <summary>Expand</summary>
 <br>
 
-<!-- @auto-generated playlists/languages/url:start -->
+<!-- @auto-generated playlists/languages/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.language.m3u
 ```
 
-<!-- @auto-generated playlists/languages/url:end -->
+<!-- @auto-generated playlists/languages/index:end -->
 
 Same thing, but split up into separate files:
 
@@ -328,13 +328,13 @@ Playlists in which channels are grouped by broadcast area.
 
 #### Countries
 
-<!-- @auto-generated playlists/countries/url:start -->
+<!-- @auto-generated playlists/countries/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.country.m3u
 ```
 
-<!-- @auto-generated playlists/countries/url:end -->
+<!-- @auto-generated playlists/countries/index:end -->
 
 Same thing, but split up into separate files:
 
@@ -1499,13 +1499,13 @@ Playlists in which channels are grouped by broadcast source.
 
 To use the playlist, simply replace `<FILENAME>` in the link below with the name of one of the files in the [streams](/streams) folder.
 
-<!-- @auto-generated playlists/sources/url:start -->
+<!-- @auto-generated playlists/sources/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/sources/<FILENAME>.m3u
 ```
 
-<!-- @auto-generated playlists/sources/url:end -->
+<!-- @auto-generated playlists/sources/index:end -->
 
 </details>
 
