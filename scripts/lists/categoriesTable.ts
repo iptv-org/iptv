@@ -14,13 +14,15 @@ export class CategoriesTable implements List {
     const parsed = parser.parse(generatorsLog)
 
     const rootCategories = parsed.filter(
-      (logItem: LogItem) => logItem.namespace === 'categories' && !logItem.locale
+      (logItem: LogItem) =>
+        logItem.namespace === 'categories' && !logItem.locale && !logItem.isIndex
     )
     const localeCategories =
       locale === 'en'
         ? []
         : parsed.filter(
-            (logItem: LogItem) => logItem.namespace === 'categories' && logItem.locale === locale
+            (logItem: LogItem) =>
+              logItem.namespace === 'categories' && logItem.locale === locale && !logItem.isIndex
           )
 
     let items = new Collection<ListItem>()

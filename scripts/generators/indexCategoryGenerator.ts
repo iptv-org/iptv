@@ -49,7 +49,8 @@ export class IndexCategoryGenerator extends BaseGenerator implements Generator {
     this.logFile.append(
       JSON.stringify({
         locale: this.locale,
-        namespace: 'index',
+        namespace: 'categories',
+        isIndex: true,
         filepath,
         count: playlist.streams.count()
       }) + EOL

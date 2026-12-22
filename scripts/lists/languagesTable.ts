@@ -14,13 +14,14 @@ export class LanguagesTable implements List {
     const parsed = parser.parse(generatorsLog)
 
     const rootLanguages = parsed.filter(
-      (logItem: LogItem) => logItem.namespace === 'languages' && !logItem.locale
+      (logItem: LogItem) => logItem.namespace === 'languages' && !logItem.locale && !logItem.isIndex
     )
     const localeLanguages =
       locale === 'en'
         ? []
         : parsed.filter(
-            (logItem: LogItem) => logItem.namespace === 'languages' && logItem.locale === locale
+            (logItem: LogItem) =>
+              logItem.namespace === 'languages' && logItem.locale === locale && !logItem.isIndex
           )
 
     let items = new Collection<ListItem>()

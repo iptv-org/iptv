@@ -19,14 +19,18 @@ export class RegionsList implements List {
           (logItem: LogItem) =>
             logItem.namespace === 'regions' &&
             logItem.locale === locale &&
-            logItem.filepath.endsWith(`/${relFilepath}`)
+            logItem.filepath.endsWith(`/${relFilepath}`) &&
+            !logItem.isIndex
         )
         if (localized) return localized
       }
 
       return parsed.find(
         (logItem: LogItem) =>
-          logItem.namespace === 'regions' && !logItem.locale && logItem.filepath === relFilepath
+          logItem.namespace === 'regions' &&
+          !logItem.locale &&
+          logItem.filepath === relFilepath &&
+          !logItem.isIndex
       )
     }
 

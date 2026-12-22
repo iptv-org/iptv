@@ -36,7 +36,8 @@ export class IndexGenerator extends BaseGenerator implements Generator {
     this.logFile.append(
       JSON.stringify({
         locale: this.locale,
-        namespace: 'index',
+        namespace: 'main',
+        isIndex: true,
         filepath,
         count: playlist.streams.count()
       }) + EOL

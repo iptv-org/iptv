@@ -19,14 +19,18 @@ export class CountriesList implements List {
           (logItem: LogItem) =>
             logItem.namespace === namespace &&
             logItem.locale === locale &&
-            logItem.filepath.endsWith(`/${relFilepath}`)
+            logItem.filepath.endsWith(`/${relFilepath}`) &&
+            !logItem.isIndex
         )
         if (localized) return localized
       }
 
       return parsed.find(
         (logItem: LogItem) =>
-          logItem.namespace === namespace && !logItem.locale && logItem.filepath === relFilepath
+          logItem.namespace === namespace &&
+          !logItem.locale &&
+          logItem.filepath === relFilepath &&
+          !logItem.isIndex
       )
     }
 
