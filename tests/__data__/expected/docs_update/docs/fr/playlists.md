@@ -12,7 +12,7 @@ https://iptv-org.github.io/iptv/index.category.m3u
 
 <table>
   <thead>
-    <tr><th>Catégorie</th><th>Chaînes</th><th>Liste de lecture</th></tr>
+    <tr><th align="left">Catégorie</th><th align="left">Chaînes</th><th align="left">Liste de lecture</th></tr>
   </thead>
   <tbody>
     <tr><td>Animation</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/animation.m3u</code></td></tr>
@@ -61,7 +61,7 @@ https://iptv-org.github.io/iptv/index.language.m3u
 
 <table>
   <thead>
-    <tr><th>Langues</th><th>Chaînes</th><th>Liste de lecture</th></tr>
+    <tr><th align="left">Langues</th><th align="left">Chaînes</th><th align="left">Liste de lecture</th></tr>
   </thead>
   <tbody>
     <tr><td>Catalan</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/cat.m3u</code></td></tr>

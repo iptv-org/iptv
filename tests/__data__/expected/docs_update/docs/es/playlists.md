@@ -18,7 +18,7 @@ https://iptv-org.github.io/iptv/index.category.m3u
 
 <table>
   <thead>
-    <tr><th>Categoría</th><th>Canales</th><th>Lista de reproducción</th></tr>
+    <tr><th align="left">Categoría</th><th align="left">Canales</th><th align="left">Lista de reproducción</th></tr>
   </thead>
   <tbody>
     <tr><td>Aire libre</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/outdoor.m3u</code></td></tr>
@@ -67,7 +67,7 @@ https://iptv-org.github.io/iptv/index.language.m3u
 
 <table>
   <thead>
-    <tr><th>Idioma</th><th>Canales</th><th>Lista de reproducción</th></tr>
+    <tr><th align="left">Idioma</th><th align="left">Canales</th><th align="left">Lista de reproducción</th></tr>
   </thead>
   <tbody>
     <tr><td>Catalan</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/cat.m3u</code></td></tr>
