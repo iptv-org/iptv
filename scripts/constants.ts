@@ -1,6 +1,7 @@
 export const ROOT_DIR = process.env.ROOT_DIR || './'
 export const STREAMS_DIR = process.env.STREAMS_DIR || './streams'
 export const PUBLIC_DIR = process.env.PUBLIC_DIR || './.gh-pages'
+export const LOCALES_DIR = process.env.LOCALES_DIR || './locales'
 export const DOCS_DIR = process.env.DOCS_DIR || './docs'
 export const API_DIR = process.env.API_DIR || './.api'
 export const DATA_DIR = process.env.DATA_DIR || './temp/data'

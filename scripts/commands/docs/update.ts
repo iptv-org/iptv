@@ -1,5 +1,6 @@
-import { CategoriesTable, CountriesList, LanguagesTable, RegionsList } from '../../lists'
 import { DOCS_DIR, LOGS_DIR, ROOT_DIR, GH_PAGES_URL } from '../../constants'
+import { CategoriesTable, LanguagesTable } from '../../tables'
+import { CountriesList, RegionsList } from '../../lists'
 import { Storage } from '@freearhey/storage-js'
 import { loadData, data } from '../../api'
 import { Logger } from '@freearhey/core'
@@ -111,9 +112,12 @@ async function main() {
     list.sort((a, b) => a.locale.localeCompare(b.locale))
   }
 
-  const lists = {
+  const tables = {
     categories: new CategoriesTable(),
-    languages: new LanguagesTable(),
+    languages: new LanguagesTable()
+  }
+
+  const lists = {
     countries: new CountriesList(),
     regions: new RegionsList()
   }
@@ -167,6 +171,15 @@ async function main() {
           : ''
         const indexUrl = template.replace('<locale>', localePath)
         content = replaceBlock(content, tag, `\`\`\`\r\n${indexUrl}\r\n\`\`\``)
+      }
+
+      // Update <!-- playlists/<namespace>/table:start --> bar
+      for (const [namespace, tableBuilder] of Object.entries(tables)) {
+        const tag = `playlists/${namespace}/table`
+        if (!content.includes(`${tag}:start`)) continue
+
+        const html = await tableBuilder.create(file.locale)
+        content = replaceBlock(content, tag, html)
       }
 
       // Update <!-- playlists/<namespace>/list:start --> bar
