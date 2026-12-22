@@ -3,28 +3,14 @@
 <!-- @auto-generated playlists/categories/index:start -->
 <!-- @auto-generated playlists/categories/index:end -->
 
-<table>
-  <thead>
-    <tr><th align="left">Catégorie</th><th align="left">Chaînes</th><th align="left">Liste de lecture</th></tr>
-  </thead>
-  <tbody>
-<!-- @auto-generated playlists/categories/list:start -->
-<!-- @auto-generated playlists/categories/list:end -->
-  </tbody>
-</table>
+<!-- @auto-generated playlists/categories/table:start -->
+<!-- @auto-generated playlists/categories/table:end -->
 
 <!-- @auto-generated playlists/languages/index:start -->
 <!-- @auto-generated playlists/languages/index:end -->
 
-<table>
-  <thead>
-    <tr><th align="left">Catégorie</th><th align="left">Chaînes</th><th align="left">Liste de lecture</th></tr>
-  </thead>
-  <tbody>
-<!-- @auto-generated playlists/languages/list:start -->
-<!-- @auto-generated playlists/languages/list:end -->
-  </tbody>
-</table>
+<!-- @auto-generated playlists/languages/table:start -->
+<!-- @auto-generated playlists/languages/table:end -->
 
 <!-- @auto-generated playlists/countries/index:start -->
 <!-- @auto-generated playlists/countries/index:end -->
