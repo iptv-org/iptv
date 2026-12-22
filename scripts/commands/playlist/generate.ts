@@ -49,24 +49,28 @@ async function main() {
   await Storage.copy(STREAMS_DIR, path.join(PUBLIC_DIR, 'raw'))
 
   logger.info('create unique names...')
-  const channelCountries = new Map<string, Set<string>>()
+  const channelCountries = new Map<string | undefined, Set<string | undefined>>()
   streams.forEach((stream: Stream) => {
-    if (!channelCountries.has(stream.channelName)) {
-      channelCountries.set(stream.channelName, new Set())
+    const channel = stream.getChannel()
+    if (!channelCountries.has(channel?.name)) {
+      channelCountries.set(channel?.name, new Set())
     }
-    channelCountries.get(stream.channelName)!.add(stream.countryName)
+    channelCountries.get(channel?.name)!.add(channel?.getCountry()?.name)
   })
   for (const stream of streams.all()) {
-    const countries = channelCountries.get(stream.channelName)
+    const countries = channelCountries.get(stream.getChannel()?.name)
     stream.hasUniqueName = countries ? countries.size === 1 : false
   }
 
   logger.info('sorting streams...')
   streams = streams.sortBy(
     [
-      (stream: Stream) => stream.channelUniqueName,
-      (stream: Stream) => (stream.hasMainFeed ? 1 : 0),
-      (stream: Stream) => stream.feedName,
+      (stream: Stream) => {
+        const channel = stream.getChannel()
+        return `${channel?.name} (${channel?.getCountry()?.name})`
+      },
+      (stream: Stream) => (stream.getFeed()?.is_main ? 1 : 0),
+      (stream: Stream) => stream.getFeed()?.name,
       (stream: Stream) => (stream.isGeoBlocked ? -1 : 0),
       (stream: Stream) => (stream.isNot247 ? -1 : 0),
       (stream: Stream) => stream.getVerticalResolution()
