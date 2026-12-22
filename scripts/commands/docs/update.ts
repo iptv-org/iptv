@@ -1,9 +1,9 @@
 import { CategoriesTable, CountriesList, LanguagesTable, RegionsList } from '../../lists'
 import { DOCS_DIR, LOGS_DIR, ROOT_DIR, GH_PAGES_URL } from '../../constants'
-import { LogParser, LogItem } from '../../core'
 import { Storage } from '@freearhey/storage-js'
-import { Logger } from '@freearhey/core'
 import { loadData, data } from '../../api'
+import { Logger } from '@freearhey/core'
+import { LogParser } from '../../core'
 import * as path from 'path'
 
 type DocFile = {
