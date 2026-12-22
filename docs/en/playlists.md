@@ -30,7 +30,7 @@ Same thing, but split up into separate files:
 
 <table>
   <thead>
-    <tr><th>Category</th><th>Channels</th><th>Playlist</th></tr>
+    <tr><th align="left">Category</th><th align="left">Channels</th><th align="left">Playlist</th></tr>
   </thead>
   <tbody>
     <tr><td>Animation</td><td align="right">179</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/animation.m3u</code></td></tr>
@@ -94,7 +94,7 @@ Same thing, but split up into separate files:
 
 <table>
   <thead>
-    <tr><th>Language</th><th>Channels</th><th>Playlist</th></tr>
+    <tr><th align="left">Language</th><th align="left">Channels</th><th align="left">Playlist</th></tr>
   </thead>
   <tbody>
     <tr><td>Abkhazian</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/abk.m3u</code></td></tr>
