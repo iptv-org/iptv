@@ -93,7 +93,7 @@ export class Table {
     return [
       '<table>',
       '  <thead>',
-      `    <tr><th>${col1}</th><th>${col2}</th><th>${col3}</th></tr>`,
+      `    <tr><th align="left">${col1}</th><th align="left">${col2}</th><th align="left">${col3}</th></tr>`,
       '  </thead>',
       '  <tbody>',
       ...rows.all(),
