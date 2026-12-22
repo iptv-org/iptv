@@ -7,7 +7,7 @@ The repository uses two types of playlists: internal and public.
 
 ## Internal
 
-These playlists are located in the [streams/](../../../streams) folder and contain all links currently available in the repository.
+These playlists are located in the [streams](/streams) folder and contain all links currently available in the repository.
 
 The links in these playlists are grouped by country and by the service from which the stream is broadcast. They are arranged this way solely for the convenience of moderating links.
 

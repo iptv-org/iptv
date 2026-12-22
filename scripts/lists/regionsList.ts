@@ -13,18 +13,26 @@ export class RegionsList implements List {
     const generatorsLog = await logsStorage.load('generators.log')
     const parsed = parser.parse(generatorsLog)
 
-    const localePath = locale === 'en' ? '' : `/locales/${locale}`
-    const baseUrl = `${GH_PAGES_URL}${localePath}`
+    const findLogItem = (relFilepath: string): LogItem | undefined => {
+      if (locale !== 'en') {
+        const localized = parsed.find(
+          (logItem: LogItem) =>
+            logItem.namespace === 'regions' &&
+            logItem.locale === locale &&
+            logItem.filepath.endsWith(`/${relFilepath}`)
+        )
+        if (localized) return localized
+      }
 
-    const logRegions = parsed.filter(
-      (logItem: LogItem) => logItem.namespace === 'regions' && !logItem.locale
-    )
+      return parsed.find(
+        (logItem: LogItem) =>
+          logItem.namespace === 'regions' && !logItem.locale && logItem.filepath === relFilepath
+      )
+    }
 
     let items = new Collection<ListItem>()
     data.regions.forEach((region: sdk.Models.Region) => {
-      const logItem = logRegions.find(
-        (logItem: LogItem) => logItem.filepath === `regions/${region.code.toLowerCase()}.m3u`
-      )
+      const logItem = findLogItem(`regions/${region.code.toLowerCase()}.m3u`)
 
       if (!logItem) return
 
@@ -34,13 +42,14 @@ export class RegionsList implements List {
       })
 
       items.add({
+        index: regionName,
         name: regionName,
         count: logItem.count,
-        link: `${baseUrl}/${logItem.filepath}`
+        link: `${GH_PAGES_URL}/${logItem.filepath}`
       })
     })
 
-    items = items.sortBy((item: ListItem) => item.name)
+    items = items.sortBy((item: ListItem) => item.index)
 
     return items.map((item: ListItem) => `- ${item.name} <code>${item.link}</code>`).join('\r\n')
   }

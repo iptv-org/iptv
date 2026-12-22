@@ -17,12 +17,7 @@ export class Stream extends sdk.Models.Stream {
   guides = new Collection<sdk.Models.Guide>()
   isNot247?: boolean
   isGeoBlocked?: boolean
-  hasMainFeed?: boolean = false
   hasUniqueName?: boolean = false
-  channelName?: string
-  feedName?: string
-  countryName?: string
-  channelUniqueName?: string
 
   setGuides(guides?: sdk.Models.Guide[]) {
     this.guides = new Collection(guides)
@@ -119,17 +114,6 @@ export class Stream extends sdk.Models.Stream {
     stream.line = data.line
     stream.isNot247 = labels.includes('Not 24/7')
     stream.isGeoBlocked = labels.includes('Geo-blocked')
-
-    const feed = stream.getFeed()
-    stream.hasMainFeed = feed?.is_main
-    stream.feedName = feed?.name
-
-    const channel = stream.getChannel()
-    stream.channelName = channel?.name
-
-    const country = channel?.getCountry()
-    stream.countryName = country?.name
-    stream.channelUniqueName = `${channel?.name} (${country?.name})`
 
     return stream
   }
@@ -449,16 +433,19 @@ export class Stream extends sdk.Models.Stream {
 
   getTitle(options: PlaylistOptions): string {
     const raw = options.raw || false
+    const channel = this.getChannel()
     let title = ''
-    if (raw) {
+    if (raw || !channel) {
       title += this.title
     } else {
       if (!this.hasUniqueName) {
-        title += this.channelUniqueName
+        const country = channel?.getCountry()
+        title += `${channel.name} (${country?.name})`
       } else {
-        title += this.channelName
+        title += channel.name
       }
-      if (this.feedName && !this.hasMainFeed) title += ' ' + this.feedName
+      const feed = this.getFeed()
+      if (feed && !feed.is_main) title += ' ' + feed.name
     }
 
     return title

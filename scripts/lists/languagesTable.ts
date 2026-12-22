@@ -7,42 +7,57 @@ import * as sdk from '@iptv-org/sdk'
 import { data } from '../api'
 
 export class LanguagesTable implements List {
-  async create(locale: string) {
+  async create(locale: string = 'en') {
     const parser = new LogParser()
     const logsStorage = new Storage(LOGS_DIR)
     const generatorsLog = await logsStorage.load('generators.log')
+    const parsed = parser.parse(generatorsLog)
 
-    const localePath = locale === 'en' ? '' : `/locales/${locale}`
+    const rootLanguages = parsed.filter(
+      (logItem: LogItem) => logItem.namespace === 'languages' && !logItem.locale
+    )
+    const localeLanguages =
+      locale === 'en'
+        ? []
+        : parsed.filter(
+            (logItem: LogItem) => logItem.namespace === 'languages' && logItem.locale === locale
+          )
 
     let items = new Collection<ListItem>()
-    parser
-      .parse(generatorsLog)
-      .filter((logItem: LogItem) => logItem.namespace === 'languages' && !logItem.locale)
-      .forEach((logItem: LogItem) => {
-        if (logItem.filepath.includes('undefined')) {
-          items.add({
-            index: 'ZZ',
-            name: data.i18n.t('Undefined', { lng: locale }),
-            count: logItem.count,
-            link: `<code>${GH_PAGES_URL}${localePath}/${logItem.filepath}</code>`
-          })
+    rootLanguages.forEach((rootItem: LogItem) => {
+      const targetItem =
+        localeLanguages.find((item: LogItem) => item.filepath.endsWith(`/${rootItem.filepath}`)) ||
+        rootItem
 
-          return
-        }
-
-        const file = new File(logItem.filepath)
-        const languageCode = file.name()
-        const language: sdk.Models.Language | undefined = data.languagesKeyByCode.get(languageCode)
-
-        if (!language) return
-
+      if (rootItem.filepath.includes('undefined')) {
         items.add({
-          index: language.name,
-          name: language.name,
-          count: logItem.count,
-          link: `<code>${GH_PAGES_URL}${localePath}/${logItem.filepath}</code>`
+          index: 'ZZ',
+          name: data.i18n.t('Undefined', { lng: locale }),
+          count: targetItem.count,
+          link: `<code>${GH_PAGES_URL}/${targetItem.filepath}</code>`
         })
+
+        return
+      }
+
+      const file = new File(rootItem.filepath)
+      const languageCode = file.name()
+      const language: sdk.Models.Language | undefined = data.languagesKeyByCode.get(languageCode)
+
+      if (!language) return
+
+      const languageName = data.i18n.t(`languages:${language.code}/name`, {
+        lng: locale,
+        defaultValue: language.name
       })
+
+      items.add({
+        index: languageName,
+        name: languageName,
+        count: targetItem.count,
+        link: `<code>${GH_PAGES_URL}/${targetItem.filepath}</code>`
+      })
+    })
 
     items = items.sortBy((item: ListItem) => item.index)
 

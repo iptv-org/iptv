@@ -153,11 +153,20 @@ async function editStream(issue: Issue) {
   const data = issue.dataSet
 
   const streamUrl = data.getString('stream_url')
-
   if (!streamUrl) {
     log.error('The request is missing the "Stream URL"')
     skippedIssues.add(issue)
     return
+  }
+
+  const streamId = data.getString('stream_id')
+  if (streamId && !data.isDeleted('stream_id')) {
+    const [, feedId] = streamId.split('@')
+    if (!feedId) {
+      log.error('The request is missing a feed ID')
+      skippedIssues.add(issue)
+      return
+    }
   }
 
   const stream: Stream = streams.first((_stream: Stream) => _stream.url === streamUrl)
@@ -172,9 +181,9 @@ async function editStream(issue: Issue) {
   const previousFilepath = stream.getFilepath()
   stream.updateWithIssue(data)
 
-  const streamId = stream.getId()
-  if (streamId) {
-    const guides = apiData.guidesGroupedByStreamId.get(streamId) || []
+  const newStreamId = stream.getId()
+  if (newStreamId) {
+    const guides = apiData.guidesGroupedByStreamId.get(newStreamId) || []
     stream.setGuides(guides)
   }
 
@@ -223,6 +232,11 @@ async function addStream(issue: Issue) {
 
   const streamId = data.getString('stream_id') || ''
   const [channelId, feedId] = streamId.split('@')
+  if (!feedId) {
+    log.error('The request is missing a feed ID')
+    skippedIssues.add(issue)
+    return
+  }
 
   const channel: sdk.Models.Channel | undefined = apiData.channelsKeyById.get(channelId)
   if (!channel) {

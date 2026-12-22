@@ -1,5 +1,6 @@
 import { CategoriesTable, CountriesList, LanguagesTable, RegionsList } from '../../lists'
-import { DOCS_DIR, ROOT_DIR, GH_PAGES_URL } from '../../constants'
+import { DOCS_DIR, LOGS_DIR, ROOT_DIR, GH_PAGES_URL } from '../../constants'
+import { LogParser, LogItem } from '../../core'
 import { Storage } from '@freearhey/storage-js'
 import { Logger } from '@freearhey/core'
 import { loadData, data } from '../../api'
@@ -43,6 +44,11 @@ async function main() {
 
   const rootStorage = new Storage(ROOT_DIR)
   const docsStorage = new Storage(DOCS_DIR)
+  const logsStorage = new Storage(LOGS_DIR)
+
+  const parser = new LogParser()
+  const generatorsLog = await logsStorage.load('generators.log')
+  const parsedLogs = parser.parse(generatorsLog)
 
   const entries = await docsStorage.list('*')
   const localeDirs = entries.filter(entry => {
@@ -97,6 +103,20 @@ async function main() {
     sources: `${GH_PAGES_URL}<locale>/sources/<FILENAME>.m3u`
   }
 
+  const hasLocalizedPlaylist = (namespace: string, locale: string): boolean => {
+    if (locale === 'en') return false
+    if (namespace === 'sources') {
+      return parsedLogs.some(
+        (logItem: LogItem) => logItem.namespace === 'sources' && logItem.locale === locale
+      )
+    }
+    const indexFilename = indexUrls[namespace].split('/').pop()!
+    return parsedLogs.some(
+      (logItem: LogItem) =>
+        logItem.locale === locale && logItem.filepath.endsWith(`/${indexFilename}`)
+    )
+  }
+
   for (const file of files) {
     if (!(await rootStorage.exists(file.filepath))) continue
 
@@ -118,9 +138,11 @@ async function main() {
     }
 
     if (file.page === 'playlists.md') {
-      // Update <!-- playlist/<namespace>/url:start --> bar
+      // Update <!-- playlists/<namespace>/url:start --> bar
       for (const [namespace] of Object.entries(indexUrls)) {
-        const localePath = file.locale === 'en' ? '' : `/locales/${file.locale}`
+        const localePath = hasLocalizedPlaylist(namespace, file.locale)
+          ? `/locales/${file.locale}`
+          : ''
         const indexUrl = indexUrls[namespace].replace('<locale>', localePath)
         content = replaceBlock(
           content,
@@ -128,7 +150,7 @@ async function main() {
           `\`\`\`\r\n${indexUrl}\r\n\`\`\``
         )
       }
-      // Update <!-- playlist/<namespace>/list:start --> bar
+      // Update <!-- playlists/<namespace>/list:start --> bar
       for (const [namespace, listBuilder] of Object.entries(lists)) {
         const html = await listBuilder.create(file.locale)
         content = replaceBlock(content, `playlists/${namespace}/list`, html)
