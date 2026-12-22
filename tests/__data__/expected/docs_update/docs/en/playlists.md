@@ -6,13 +6,13 @@
 
 <!-- @auto-generated locales:end -->
 
-<!-- @auto-generated playlists/categories/url:start -->
+<!-- @auto-generated playlists/categories/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.category.m3u
 ```
 
-<!-- @auto-generated playlists/categories/url:end -->
+<!-- @auto-generated playlists/categories/index:end -->
 
 <table>
   <thead>
@@ -55,13 +55,13 @@ https://iptv-org.github.io/iptv/index.category.m3u
   </tbody>
 </table>
 
-<!-- @auto-generated playlists/languages/url:start -->
+<!-- @auto-generated playlists/languages/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.language.m3u
 ```
 
-<!-- @auto-generated playlists/languages/url:end -->
+<!-- @auto-generated playlists/languages/index:end -->
 
 <table>
   <thead>
@@ -80,13 +80,13 @@ https://iptv-org.github.io/iptv/index.language.m3u
   </tbody>
 </table>
 
-<!-- @auto-generated playlists/countries/url:start -->
+<!-- @auto-generated playlists/countries/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.country.m3u
 ```
 
-<!-- @auto-generated playlists/countries/url:end -->
+<!-- @auto-generated playlists/countries/index:end -->
 
 <!-- @auto-generated playlists/countries/list:start -->
 
@@ -112,13 +112,13 @@ https://iptv-org.github.io/iptv/index.country.m3u
 
 <!-- @auto-generated playlists/countries/list:end -->
 
-<!-- @auto-generated playlists/regions/url:start -->
+<!-- @auto-generated playlists/regions/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.region.m3u
 ```
 
-<!-- @auto-generated playlists/regions/url:end -->
+<!-- @auto-generated playlists/regions/index:end -->
 
 <!-- @auto-generated playlists/regions/list:start -->
 
@@ -151,10 +151,10 @@ https://iptv-org.github.io/iptv/index.region.m3u
 
 <!-- @auto-generated playlists/regions/list:end -->
 
-<!-- @auto-generated playlists/sources/url:start -->
+<!-- @auto-generated playlists/sources/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/sources/<FILENAME>.m3u
 ```
 
-<!-- @auto-generated playlists/sources/url:end -->
+<!-- @auto-generated playlists/sources/index:end -->
