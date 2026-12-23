@@ -1,9 +1,10 @@
-import { CategoriesTable, CountriesList, LanguagesTable, RegionsList } from '../../lists'
 import { DOCS_DIR, LOGS_DIR, ROOT_DIR, GH_PAGES_URL } from '../../constants'
-import { LogParser, LogItem } from '../../core'
+import { CategoriesTable, LanguagesTable } from '../../tables'
+import { CountriesList, RegionsList } from '../../lists'
 import { Storage } from '@freearhey/storage-js'
-import { Logger } from '@freearhey/core'
 import { loadData, data } from '../../api'
+import { Logger } from '@freearhey/core'
+import { LogParser } from '../../core'
 import * as path from 'path'
 
 type DocFile = {
@@ -24,16 +25,23 @@ function replaceBlock(content: string, tag: string, replacement: string): string
   )
 }
 
+const displayNameCache = new Map<string, string>()
 function getLocaleDisplayName(localeCode: string): string {
+  const cached = displayNameCache.get(localeCode)
+  if (cached) return cached
+
+  let label = data.localesKeyByCode.get(localeCode)?.name || localeCode
   try {
     const display = new Intl.DisplayNames([localeCode], { type: 'language' }).of(localeCode)
     if (display) {
-      return display.charAt(0).toUpperCase() + display.slice(1)
+      label = display.charAt(0).toUpperCase() + display.slice(1)
     }
   } catch {
-    // do nothing
+    // fallback to data.localesKeyByCode
   }
-  return data.localesKeyByCode.get(localeCode)?.name || localeCode
+
+  displayNameCache.set(localeCode, label)
+  return label
 }
 
 async function main() {
@@ -50,6 +58,19 @@ async function main() {
   const generatorsLog = await logsStorage.load('generators.log')
   const parsedLogs = parser.parse(generatorsLog)
 
+  // Pre-index localized availability in O(N) once instead of scanning parsedLogs repeatedly
+  const localizedFiles = new Set<string>()
+  const localizedSourceLocales = new Set<string>()
+  for (const logItem of parsedLogs) {
+    if (!logItem.locale) continue
+    if (logItem.namespace === 'sources' && !logItem.isIndex) {
+      localizedSourceLocales.add(logItem.locale)
+    } else {
+      const filename = logItem.filepath.split('/').pop()!
+      localizedFiles.add(`${logItem.locale}:${filename}`)
+    }
+  }
+
   const entries = await docsStorage.list('*')
   const localeDirs = entries.filter(entry => {
     if (!data.localesKeyByCode.has(entry)) {
@@ -64,18 +85,21 @@ async function main() {
     { page: 'contributing.md', locale: 'en', filepath: 'CONTRIBUTING.md' }
   ]
 
-  for (const locale of localeDirs) {
-    const mdFiles = await docsStorage.list(`${locale}/**/*.md`)
-    for (const filepath of mdFiles) {
-      const normalized = filepath.replace(/\\/g, '/')
-      const relToLocale = path.posix.relative(locale, normalized)
-      files.push({
-        page: relToLocale.toLowerCase(),
-        locale,
-        filepath: `docs/${normalized}`
+  const localeFileLists = await Promise.all(
+    localeDirs.map(async locale => {
+      const mdFiles = await docsStorage.list(`${locale}/**/*.md`)
+      return mdFiles.map(filepath => {
+        const normalized = filepath.replace(/\\/g, '/')
+        const relToLocale = path.posix.relative(locale, normalized)
+        return {
+          page: relToLocale.toLowerCase(),
+          locale,
+          filepath: `docs/${normalized}`
+        }
       })
-    }
-  }
+    })
+  )
+  files.push(...localeFileLists.flat())
 
   const translationsByPage = new Map<string, DocFile[]>()
   for (const file of files) {
@@ -88,14 +112,18 @@ async function main() {
     list.sort((a, b) => a.locale.localeCompare(b.locale))
   }
 
-  const lists = {
+  const tables = {
     categories: new CategoriesTable(),
-    languages: new LanguagesTable(),
+    languages: new LanguagesTable()
+  }
+
+  const lists = {
     countries: new CountriesList(),
     regions: new RegionsList()
   }
 
   const indexUrls: Record<string, string> = {
+    main: `${GH_PAGES_URL}<locale>/index.m3u`,
     categories: `${GH_PAGES_URL}<locale>/index.category.m3u`,
     languages: `${GH_PAGES_URL}<locale>/index.language.m3u`,
     countries: `${GH_PAGES_URL}<locale>/index.country.m3u`,
@@ -105,60 +133,70 @@ async function main() {
 
   const hasLocalizedPlaylist = (namespace: string, locale: string): boolean => {
     if (locale === 'en') return false
-    if (namespace === 'sources') {
-      return parsedLogs.some(
-        (logItem: LogItem) => logItem.namespace === 'sources' && logItem.locale === locale
-      )
-    }
+    if (namespace === 'sources') return localizedSourceLocales.has(locale)
     const indexFilename = indexUrls[namespace].split('/').pop()!
-    return parsedLogs.some(
-      (logItem: LogItem) =>
-        logItem.locale === locale && logItem.filepath.endsWith(`/${indexFilename}`)
-    )
+    return localizedFiles.has(`${locale}:${indexFilename}`)
   }
 
-  for (const file of files) {
-    if (!(await rootStorage.exists(file.filepath))) continue
+  await Promise.all(
+    files.map(async file => {
+      if (!(await rootStorage.exists(file.filepath))) return
 
-    logger.info(`updating ${file.filepath}...`)
-    let content = await rootStorage.load(file.filepath)
+      const originalContent = await rootStorage.load(file.filepath)
+      let content = originalContent
 
-    // Update <!-- locales:start --> bar
-    const siblings = translationsByPage.get(file.page) || []
-    const localeLinks = siblings.map(target => {
-      const label = getLocaleDisplayName(target.locale)
-      if (target.locale === file.locale) {
-        return `**${label}**`
+      // Update <!-- locales:start --> bar
+      if (content.includes('locales:start')) {
+        const siblings = translationsByPage.get(file.page) || []
+        if (siblings.length > 1) {
+          const localeLinks = siblings.map(target => {
+            const label = getLocaleDisplayName(target.locale)
+            if (target.locale === file.locale) {
+              return `**${label}**`
+            }
+            const relPath = path.posix.relative(path.posix.dirname(file.filepath), target.filepath)
+            return `[${label}](${relPath})`
+          })
+          content = replaceBlock(content, 'locales', localeLinks.join(' • '))
+        }
       }
-      const relPath = path.posix.relative(path.posix.dirname(file.filepath), target.filepath)
-      return `[${label}](${relPath})`
-    })
-    if (localeLinks.length > 1) {
-      content = replaceBlock(content, 'locales', localeLinks.join(' • '))
-    }
 
-    if (file.page === 'playlists.md') {
-      // Update <!-- playlists/<namespace>/url:start --> bar
-      for (const [namespace] of Object.entries(indexUrls)) {
+      // Update <!-- playlists/<namespace>/index:start --> bar
+      for (const [namespace, template] of Object.entries(indexUrls)) {
+        const tag = `playlists/${namespace}/index`
+        if (!content.includes(`${tag}:start`)) continue
+
         const localePath = hasLocalizedPlaylist(namespace, file.locale)
           ? `/locales/${file.locale}`
           : ''
-        const indexUrl = indexUrls[namespace].replace('<locale>', localePath)
-        content = replaceBlock(
-          content,
-          `playlists/${namespace}/url`,
-          `\`\`\`\r\n${indexUrl}\r\n\`\`\``
-        )
+        const indexUrl = template.replace('<locale>', localePath)
+        content = replaceBlock(content, tag, `\`\`\`\r\n${indexUrl}\r\n\`\`\``)
       }
+
+      // Update <!-- playlists/<namespace>/table:start --> bar
+      for (const [namespace, tableBuilder] of Object.entries(tables)) {
+        const tag = `playlists/${namespace}/table`
+        if (!content.includes(`${tag}:start`)) continue
+
+        const html = await tableBuilder.create(file.locale)
+        content = replaceBlock(content, tag, html)
+      }
+
       // Update <!-- playlists/<namespace>/list:start --> bar
       for (const [namespace, listBuilder] of Object.entries(lists)) {
-        const html = await listBuilder.create(file.locale)
-        content = replaceBlock(content, `playlists/${namespace}/list`, html)
-      }
-    }
+        const tag = `playlists/${namespace}/list`
+        if (!content.includes(`${tag}:start`)) continue
 
-    await rootStorage.save(file.filepath, content)
-  }
+        const html = await listBuilder.create(file.locale)
+        content = replaceBlock(content, tag, html)
+      }
+
+      if (content !== originalContent) {
+        logger.info(`updating ${file.filepath}...`)
+        await rootStorage.save(file.filepath, content)
+      }
+    })
+  )
 }
 
 main()

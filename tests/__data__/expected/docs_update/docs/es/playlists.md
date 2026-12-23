@@ -6,87 +6,87 @@
 
 <!-- @auto-generated locales:end -->
 
-<!-- @auto-generated playlists/categories/url:start -->
+<!-- @auto-generated playlists/categories/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.category.m3u
 ```
 
-<!-- @auto-generated playlists/categories/url:end -->
+<!-- @auto-generated playlists/categories/index:end -->
+
+<!-- @auto-generated playlists/categories/table:start -->
 
 <table>
   <thead>
     <tr><th align="left">Categoría</th><th align="left">Canales</th><th align="left">Lista de reproducción</th></tr>
   </thead>
   <tbody>
-<!-- @auto-generated playlists/categories/list:start -->
-
-<tr><td>Aire libre</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/outdoor.m3u</code></td></tr>
-<tr><td>Animación</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/animation.m3u</code></td></tr>
-<tr><td>Auto</td><td align="right">34</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/auto.m3u</code></td></tr>
-<tr><td>Ciencia</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/science.m3u</code></td></tr>
-<tr><td>Cine</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/movies.m3u</code></td></tr>
-<tr><td>Clásicos</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/classic.m3u</code></td></tr>
-<tr><td>Cocina</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/cooking.m3u</code></td></tr>
-<tr><td>Comedia</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/comedy.m3u</code></td></tr>
-<tr><td>Cultura</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/culture.m3u</code></td></tr>
-<tr><td>Deportes</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/sports.m3u</code></td></tr>
-<tr><td>Documental</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/documentary.m3u</code></td></tr>
-<tr><td>Educación</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/education.m3u</code></td></tr>
-<tr><td>Empresa</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/business.m3u</code></td></tr>
-<tr><td>Entretenimiento</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/entertainment.m3u</code></td></tr>
-<tr><td>Estilo de vida</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/lifestyle.m3u</code></td></tr>
-<tr><td>Familiar</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/family.m3u</code></td></tr>
-<tr><td>General</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/general.m3u</code></td></tr>
-<tr><td>Infantil</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/kids.m3u</code></td></tr>
-<tr><td>Institucional</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/legislative.m3u</code></td></tr>
-<tr><td>Meteorología</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/weather.m3u</code></td></tr>
-<tr><td>Música</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/music.m3u</code></td></tr>
-<tr><td>Noticias</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/news.m3u</code></td></tr>
-<tr><td>Relax</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/relax.m3u</code></td></tr>
-<tr><td>Religión</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/religious.m3u</code></td></tr>
-<tr><td>Series</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/series.m3u</code></td></tr>
-<tr><td>Tienda</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/shop.m3u</code></td></tr>
-<tr><td>Viajes</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/travel.m3u</code></td></tr>
-<tr><td>XXX</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/xxx.m3u</code></td></tr>
-<tr><td>Undefined</td><td align="right">3</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/undefined.m3u</code></td></tr>
-
-<!-- @auto-generated playlists/categories/list:end -->
+    <tr><td>Aire libre</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/outdoor.m3u</code></td></tr>
+    <tr><td>Animación</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/animation.m3u</code></td></tr>
+    <tr><td>Auto</td><td align="right">34</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/auto.m3u</code></td></tr>
+    <tr><td>Ciencia</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/science.m3u</code></td></tr>
+    <tr><td>Cine</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/movies.m3u</code></td></tr>
+    <tr><td>Clásicos</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/classic.m3u</code></td></tr>
+    <tr><td>Cocina</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/cooking.m3u</code></td></tr>
+    <tr><td>Comedia</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/comedy.m3u</code></td></tr>
+    <tr><td>Cultura</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/culture.m3u</code></td></tr>
+    <tr><td>Deportes</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/sports.m3u</code></td></tr>
+    <tr><td>Documental</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/documentary.m3u</code></td></tr>
+    <tr><td>Educación</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/education.m3u</code></td></tr>
+    <tr><td>Empresa</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/business.m3u</code></td></tr>
+    <tr><td>Entretenimiento</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/entertainment.m3u</code></td></tr>
+    <tr><td>Estilo de vida</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/lifestyle.m3u</code></td></tr>
+    <tr><td>Familiar</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/family.m3u</code></td></tr>
+    <tr><td>General</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/general.m3u</code></td></tr>
+    <tr><td>Infantil</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/kids.m3u</code></td></tr>
+    <tr><td>Institucional</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/legislative.m3u</code></td></tr>
+    <tr><td>Meteorología</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/weather.m3u</code></td></tr>
+    <tr><td>Música</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/music.m3u</code></td></tr>
+    <tr><td>Noticias</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/news.m3u</code></td></tr>
+    <tr><td>Relax</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/relax.m3u</code></td></tr>
+    <tr><td>Religión</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/religious.m3u</code></td></tr>
+    <tr><td>Series</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/series.m3u</code></td></tr>
+    <tr><td>Tienda</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/shop.m3u</code></td></tr>
+    <tr><td>Viajes</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/travel.m3u</code></td></tr>
+    <tr><td>XXX</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/xxx.m3u</code></td></tr>
+    <tr><td>Sin definir</td><td align="right">3</td><td nowrap><code>https://iptv-org.github.io/iptv/categories/undefined.m3u</code></td></tr>
   </tbody>
 </table>
 
-<!-- @auto-generated playlists/languages/url:start -->
+<!-- @auto-generated playlists/categories/table:end -->
+
+<!-- @auto-generated playlists/languages/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.language.m3u
 ```
 
-<!-- @auto-generated playlists/languages/url:end -->
+<!-- @auto-generated playlists/languages/index:end -->
+
+<!-- @auto-generated playlists/languages/table:start -->
 
 <table>
   <thead>
-    <tr><th align="left">Categoría</th><th align="left">Canales</th><th align="left">Lista de reproducción</th></tr>
+    <tr><th align="left">Idioma</th><th align="left">Canales</th><th align="left">Lista de reproducción</th></tr>
   </thead>
   <tbody>
-<!-- @auto-generated playlists/languages/list:start -->
-
-<tr><td>Catalan</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/cat.m3u</code></td></tr>
-<tr><td>French</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/fra.m3u</code></td></tr>
-<tr><td>Ingles</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/eng.m3u</code></td></tr>
-<tr><td>Russian</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/rus.m3u</code></td></tr>
-<tr><td>Undefined</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/undefined.m3u</code></td></tr>
-
-<!-- @auto-generated playlists/languages/list:end -->
+    <tr><td>Catalan</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/cat.m3u</code></td></tr>
+    <tr><td>French</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/fra.m3u</code></td></tr>
+    <tr><td>Ingles</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/eng.m3u</code></td></tr>
+    <tr><td>Russian</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/rus.m3u</code></td></tr>
+    <tr><td>Sin definir</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/languages/undefined.m3u</code></td></tr>
   </tbody>
 </table>
 
-<!-- @auto-generated playlists/countries/url:start -->
+<!-- @auto-generated playlists/languages/table:end -->
+
+<!-- @auto-generated playlists/countries/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.country.m3u
 ```
 
-<!-- @auto-generated playlists/countries/url:end -->
+<!-- @auto-generated playlists/countries/index:end -->
 
 <!-- @auto-generated playlists/countries/list:start -->
 
@@ -107,18 +107,18 @@ https://iptv-org.github.io/iptv/index.country.m3u
 - 🇧🇱 Saint Barthélemy <code>https://iptv-org.github.io/iptv/countries/bl.m3u</code>
 - 🇸🇭 Saint Helena <code>https://iptv-org.github.io/iptv/countries/sh.m3u</code>
 - 🇰🇳 Saint Kitts and Nevis <code>https://iptv-org.github.io/iptv/countries/kn.m3u</code>
-- 🌐 International <code>https://iptv-org.github.io/iptv/countries/int.m3u</code>
-- Undefined <code>https://iptv-org.github.io/iptv/countries/undefined.m3u</code>
+- 🌐 Internacional <code>https://iptv-org.github.io/iptv/countries/int.m3u</code>
+- Sin definir <code>https://iptv-org.github.io/iptv/countries/undefined.m3u</code>
 
 <!-- @auto-generated playlists/countries/list:end -->
 
-<!-- @auto-generated playlists/regions/url:start -->
+<!-- @auto-generated playlists/regions/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/index.region.m3u
 ```
 
-<!-- @auto-generated playlists/regions/url:end -->
+<!-- @auto-generated playlists/regions/index:end -->
 
 <!-- @auto-generated playlists/regions/list:start -->
 
@@ -151,10 +151,10 @@ https://iptv-org.github.io/iptv/index.region.m3u
 
 <!-- @auto-generated playlists/regions/list:end -->
 
-<!-- @auto-generated playlists/sources/url:start -->
+<!-- @auto-generated playlists/sources/index:start -->
 
 ```
 https://iptv-org.github.io/iptv/sources/<FILENAME>.m3u
 ```
 
-<!-- @auto-generated playlists/sources/url:end -->
+<!-- @auto-generated playlists/sources/index:end -->

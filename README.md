@@ -32,9 +32,13 @@ Simply paste the link to one of the playlists into [any video player](https://gi
 
 The main playlist containing all channels available in the repository can be found at:
 
+<!-- @auto-generated playlists/main/index:start -->
+
 ```
 https://iptv-org.github.io/iptv/index.m3u
 ```
+
+<!-- @auto-generated playlists/main/index:end -->
 
 Links to other playlists can be found on the [Playlists](docs/en/playlists.md) page.
 

@@ -32,9 +32,13 @@ Simplemente pega el enlace de una de las listas de reproducción en [cualquier r
 
 La lista de reproducción principal que contiene todos los canales disponibles en el repositorio se puede encontrar en:
 
+<!-- @auto-generated playlists/main/index:start -->
+
 ```
-https://iptv-org.github.io/iptv/index.m3u
+https://iptv-org.github.io/iptv/locales/es/index.m3u
 ```
+
+<!-- @auto-generated playlists/main/index:end -->
 
 Los enlaces a otras listas de reproducción se pueden encontrar en la página [Listas de reproducción](playlists.md).
 

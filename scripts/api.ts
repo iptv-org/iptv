@@ -1,8 +1,9 @@
+import { DATA_DIR, LOCALES_DIR } from './constants'
 import { Storage } from '@freearhey/storage-js'
 import { Collection } from '@freearhey/core'
-import { DATA_DIR } from './constants'
 import cliProgress from 'cli-progress'
 import * as sdk from '@iptv-org/sdk'
+import * as path from 'path'
 
 let searchIndex
 let data: sdk.Types.Store
@@ -13,6 +14,17 @@ async function loadData() {
   dataManager.processData()
 
   data = dataManager.getProcessedData()
+
+  const localesStorage = new Storage(LOCALES_DIR)
+  const localeFiles = await localesStorage.list('*.json')
+
+  await Promise.all(
+    localeFiles.map(async filename => {
+      const localeCode = path.basename(filename, '.json')
+      const raw = await localesStorage.load(filename)
+      data.i18n.addResourceBundle(localeCode, 'iptv', JSON.parse(raw), true, true)
+    })
+  )
 
   const searchableData = sdk.store.channels.map((channel: sdk.Models.Channel) =>
     channel.getSearchable()

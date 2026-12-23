@@ -1,6 +1,7 @@
 export type LogItem = {
   locale: string | null
   namespace: string
+  isIndex?: boolean
   filepath: string
   count: number
 }

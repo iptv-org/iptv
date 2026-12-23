@@ -5,7 +5,7 @@ import * as glob from 'glob'
 import fs from 'fs-extra'
 
 const ENV_VAR =
-  'cross-env DATA_DIR=tests/__data__/input/data LOGS_DIR=tests/__data__/input/docs_update/temp/logs ROOT_DIR=tests/__data__/output DOCS_DIR=tests/__data__/output/docs'
+  'cross-env DATA_DIR=tests/__data__/input/data LOCALES_DIR=tests/__data__/input/docs_update/locales LOGS_DIR=tests/__data__/input/docs_update/temp/logs ROOT_DIR=tests/__data__/output DOCS_DIR=tests/__data__/output/docs'
 
 beforeEach(() => {
   fs.emptyDirSync('tests/__data__/output')
