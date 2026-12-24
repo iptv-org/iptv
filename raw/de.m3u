@@ -97,8 +97,6 @@ https://sdn-global-live-streaming-packager-cache.3qsdn.com/65183/65183_264_live.
 https://wer.hopslan.com/disneyX/index.m3u8
 #EXTINF:-1 tvg-id="DMAX.de@SD",DMAX (576p) [Geo-blocked]
 http://5.180.164.197:8080/DMAX/index.m3u8
-#EXTINF:-1 tvg-id="DMAX.de@HD",DMAX HD (576p)
-https://wer.hopslan.com/dmaxX/index.m3u8
 #EXTINF:-1 tvg-id="DMF.de@SD",DMF (1080p) [Not 24/7]
 https://d-m-f.iptv-playoutcenter.de/dmf/dmf1/playlist.m3u8
 #EXTINF:-1 tvg-id="Dokusat.de@SD",Dokusat (1080p)
@@ -374,16 +372,12 @@ https://rt-ger.rttv.com/dvr/rtdeutsch/playlist.m3u8
 https://rt-ger.rttv.com/live/rtdeutsch/playlist.m3u8
 #EXTINF:-1 tvg-id="RTL.de@SD",RTL
 https://dash4.antik.sk/live/test_rtl_ger_tizen/playlist.m3u8
-#EXTINF:-1 tvg-id="RTLSuper.de@HD",RTL Super HD (576p)
-https://wer.hopslan.com/superX/index.m3u8
 #EXTINF:-1 tvg-id="RTLZwei.de@SD",RTL Zwei
 https://dash4.antik.sk/live/test_rtl_zwei_tizen/playlist.m3u8
 #EXTINF:-1 tvg-id="RTLZwei.de@HD",RTL Zwei HD (576p)
 https://wer.hopslan.com/3/index.m3u8
 #EXTINF:-1 tvg-id="RTLZwei.de@Schweiz",RTL Zwei Schweiz (540p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rtlzwei_ch/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="RTLup.de@SD",RTLup (576p)
-https://wer.hopslan.com/2/index.m3u8
 #EXTINF:-1 tvg-id="SaarlandFernsehen1.de@SD",Saarland Fernsehen 1 (1080p)
 https://saarland1.iptv-playoutcenter.de/saarland1/saarland1.stream_1/playlist.m3u8
 #EXTINF:-1 tvg-id="SaarlandFernsehen2.de@SD",Saarland Fernsehen 2 (720p) [Not 24/7]
@@ -540,3 +534,39 @@ http://46.244.99.71:8181/stream/18/index.m3u8
 https://live.nordtv24.eu/live_ntv24_b08e4fc321864e90/index.m3u8
 #EXTINF:-1 tvg-id="DaVinciAsia.de@Vietnam",Da Vinci Asia Vietnam (1080p)
 https://vmttv.dpdns.org/tv360?id=davinci-hd
+#EXTINF:-1 tvg-id="SAT1Gold.de@HD",SAT.1 Gold HD (576p)
+https://s5.hopslan.com/SAT1GOLD0/index.m3u8
+#EXTINF:-1 tvg-id="Voxup.de@SD",Voxup (576p)
+#EXTVLCOPT:http-referrer=https://w1.hopslan.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://w1.hopslan.com/VOXup0/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="WELT.de@SD",WELT (576p)
+#EXTVLCOPT:http-referrer=https://s5.hopslan.com
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://s5.hopslan.com/N240/tracks-v1a1/rewind-150.m3u8
+#EXTINF:-1 tvg-id="BRFernsehen.de@Sud",BR Fernsehen Sud (360p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=mcdn.br.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://mcdn.br.de/br/fs/bfs_sued/hls/de/master360p1200.m3u8
+#EXTINF:-1 tvg-id="DW.de@English",DW English (720p)
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream02/streamPlaylist.m3u8
+#EXTINF:-1 tvg-id="RTLup.de@SD",RTLup (576p)
+#EXTVLCOPT:http-referrer=https://w1.hopslan.com
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://w1.hopslan.com/RTLup0/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="TELE5.de@SD",TELE 5 (576p)
+#EXTVLCOPT:http-referrer=https://w1.hopslan.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://w1.hopslan.com/TELE50/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="BRFernsehen.de@Nord",BR Fernsehen (360p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=mcdn.br.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://mcdn.br.de/br/fs/bfs_nord/hls/de/master360p1200.m3u8
+#EXTINF:-1 tvg-id="MDRFernsehen.de@Sachsen",MDR Fernsehen (360p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=mdr-live.ard-mcdn.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://mdr-live.ard-mcdn.de/mdr/live/hls/de/master360p1200.m3u8
+#EXTINF:-1 tvg-id="RadioBremenFernsehen.de@HD",Radio Bremen Fernsehen HD (360p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=rbhlslive.akamaized.net
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://rbhlslive.akamaized.net/hls/live/2020435/rbfs/master-360p-1200.m3u8
