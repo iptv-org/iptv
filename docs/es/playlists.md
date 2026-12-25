@@ -34,7 +34,7 @@ Lo mismo, pero dividido en archivos separados:
   </thead>
   <tbody>
     <tr><td>Aire libre</td><td align="right">73</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/outdoor.m3u</code></td></tr>
-    <tr><td>Animación</td><td align="right">178</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/animation.m3u</code></td></tr>
+    <tr><td>Animación</td><td align="right">182</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/animation.m3u</code></td></tr>
     <tr><td>Ciencia</td><td align="right">23</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/science.m3u</code></td></tr>
     <tr><td>Cine</td><td align="right">772</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/movies.m3u</code></td></tr>
     <tr><td>Clásicos</td><td align="right">87</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/classic.m3u</code></td></tr>
@@ -43,22 +43,22 @@ Lo mismo, pero dividido en archivos separados:
     <tr><td>Cultura</td><td align="right">200</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/culture.m3u</code></td></tr>
     <tr><td>Deportes</td><td align="right">547</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/sports.m3u</code></td></tr>
     <tr><td>Documental</td><td align="right">236</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/documentary.m3u</code></td></tr>
-    <tr><td>Educación</td><td align="right">208</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/education.m3u</code></td></tr>
+    <tr><td>Educación</td><td align="right">209</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/education.m3u</code></td></tr>
     <tr><td>Empresa</td><td align="right">80</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/business.m3u</code></td></tr>
-    <tr><td>Entretenimiento</td><td align="right">932</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/entertainment.m3u</code></td></tr>
-    <tr><td>Estilo de vida</td><td align="right">159</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/lifestyle.m3u</code></td></tr>
+    <tr><td>Entretenimiento</td><td align="right">935</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/entertainment.m3u</code></td></tr>
+    <tr><td>Estilo de vida</td><td align="right">160</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/lifestyle.m3u</code></td></tr>
     <tr><td>Familiar</td><td align="right">59</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/family.m3u</code></td></tr>
-    <tr><td>General</td><td align="right">2915</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/general.m3u</code></td></tr>
-    <tr><td>Infantil</td><td align="right">459</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/kids.m3u</code></td></tr>
+    <tr><td>General</td><td align="right">2916</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/general.m3u</code></td></tr>
+    <tr><td>Infantil</td><td align="right">465</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/kids.m3u</code></td></tr>
     <tr><td>Institucional</td><td align="right">174</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/legislative.m3u</code></td></tr>
     <tr><td>Interactivo</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/interactive.m3u</code></td></tr>
     <tr><td>Meteorología</td><td align="right">19</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/weather.m3u</code></td></tr>
     <tr><td>Motor</td><td align="right">33</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/auto.m3u</code></td></tr>
     <tr><td>Mujeres</td><td align="right">0</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/woman.m3u</code></td></tr>
-    <tr><td>Música</td><td align="right">770</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/music.m3u</code></td></tr>
+    <tr><td>Música</td><td align="right">772</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/music.m3u</code></td></tr>
     <tr><td>Noticias</td><td align="right">1087</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/news.m3u</code></td></tr>
     <tr><td>Público</td><td align="right">47</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/public.m3u</code></td></tr>
-    <tr><td>Relax</td><td align="right">14</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/relax.m3u</code></td></tr>
+    <tr><td>Relax</td><td align="right">13</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/relax.m3u</code></td></tr>
     <tr><td>Religión</td><td align="right">837</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/religious.m3u</code></td></tr>
     <tr><td>Series</td><td align="right">472</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/series.m3u</code></td></tr>
     <tr><td>Tienda</td><td align="right">78</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/categories/shop.m3u</code></td></tr>
@@ -131,7 +131,7 @@ Lo mismo, pero dividido en archivos separados:
     <tr><td>Cantonés</td><td align="right">14</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/yue.m3u</code></td></tr>
     <tr><td>Catalán</td><td align="right">49</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/cat.m3u</code></td></tr>
     <tr><td>Cebuano</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/ceb.m3u</code></td></tr>
-    <tr><td>Checo</td><td align="right">96</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/ces.m3u</code></td></tr>
+    <tr><td>Checo</td><td align="right">97</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/ces.m3u</code></td></tr>
     <tr><td>Chhattisgarhi</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/hne.m3u</code></td></tr>
     <tr><td>Chiga</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/cgg.m3u</code></td></tr>
     <tr><td>Chino</td><td align="right">249</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/zho.m3u</code></td></tr>
@@ -174,7 +174,7 @@ Lo mismo, pero dividido en archivos separados:
     <tr><td>Georgiano</td><td align="right">14</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/kat.m3u</code></td></tr>
     <tr><td>Goan Konkani</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/gom.m3u</code></td></tr>
     <tr><td>Gourmanchéma</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/gux.m3u</code></td></tr>
-    <tr><td>Griego</td><td align="right">93</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/ell.m3u</code></td></tr>
+    <tr><td>Griego</td><td align="right">94</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/ell.m3u</code></td></tr>
     <tr><td>Guaraní</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/grn.m3u</code></td></tr>
     <tr><td>Gun</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/guw.m3u</code></td></tr>
     <tr><td>Guyaratí</td><td align="right">23</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/guj.m3u</code></td></tr>
@@ -183,9 +183,9 @@ Lo mismo, pero dividido en archivos separados:
     <tr><td>Hindi</td><td align="right">340</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/hin.m3u</code></td></tr>
     <tr><td>Hiri motu</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/hmo.m3u</code></td></tr>
     <tr><td>Hmong</td><td align="right">2</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/hmn.m3u</code></td></tr>
-    <tr><td>Húngaro</td><td align="right">172</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/hun.m3u</code></td></tr>
+    <tr><td>Húngaro</td><td align="right">173</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/hun.m3u</code></td></tr>
     <tr><td>Indonesio</td><td align="right">175</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/ind.m3u</code></td></tr>
-    <tr><td>Inglés</td><td align="right">2964</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/eng.m3u</code></td></tr>
+    <tr><td>Inglés</td><td align="right">2970</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/eng.m3u</code></td></tr>
     <tr><td>Inuktitut</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/iku.m3u</code></td></tr>
     <tr><td>Irlandés</td><td align="right">5</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/gle.m3u</code></td></tr>
     <tr><td>Isekiri</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/its.m3u</code></td></tr>
@@ -245,7 +245,7 @@ Lo mismo, pero dividido en archivos separados:
     <tr><td>Ndebele meridional</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/nbl.m3u</code></td></tr>
     <tr><td>Neerlandés</td><td align="right">189</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/nld.m3u</code></td></tr>
     <tr><td>Nepalí</td><td align="right">16</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/nep.m3u</code></td></tr>
-    <tr><td>Noruego</td><td align="right">85</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/nor.m3u</code></td></tr>
+    <tr><td>Noruego</td><td align="right">86</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/nor.m3u</code></td></tr>
     <tr><td>Nyanja</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/nya.m3u</code></td></tr>
     <tr><td>Nyankole</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/nyn.m3u</code></td></tr>
     <tr><td>Nyoro</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/nyo.m3u</code></td></tr>
@@ -256,7 +256,7 @@ Lo mismo, pero dividido en archivos separados:
     <tr><td>Paraguayan Guaraní</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/gug.m3u</code></td></tr>
     <tr><td>Pastún</td><td align="right">24</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/pus.m3u</code></td></tr>
     <tr><td>Persa</td><td align="right">176</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/fas.m3u</code></td></tr>
-    <tr><td>Polaco</td><td align="right">118</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/pol.m3u</code></td></tr>
+    <tr><td>Polaco</td><td align="right">121</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/pol.m3u</code></td></tr>
     <tr><td>Portugués</td><td align="right">440</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/por.m3u</code></td></tr>
     <tr><td>Pulaar</td><td align="right">1</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/fuc.m3u</code></td></tr>
     <tr><td>Punyabí</td><td align="right">76</td><td nowrap><code>https://iptv-org.github.io/iptv/locales/es/languages/pan.m3u</code></td></tr>
