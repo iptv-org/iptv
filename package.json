@@ -55,7 +55,7 @@
     "commander": "^14.0.0",
     "console-table-printer": "^2.14.6",
     "cross-env": "^10.0.0",
-    "es-toolkit": "^1.45.1",
+    "es-toolkit": "^1.54.0",
     "eslint": "^9.32.0",
     "glob": "^11.0.3",
     "globals": "^16.3.0",
@@ -72,8 +72,9 @@
     "vitest": "^5.0.1"
   },
   "overrides": {
-    "esbuild": "0.23.1",
-    "@xmldom/xmldom": ">=0.8.13 <1.0.0"
+    "@xmldom/xmldom": ">=0.8.13 <1.0.0",
+    "cross-spawn": "^7.0.7",
+    "esbuild": "0.23.1"
   },
   "devDependencies": {
     "eslint-config-prettier": "^10.2.0"
