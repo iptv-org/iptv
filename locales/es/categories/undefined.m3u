@@ -1649,8 +1649,20 @@ https://wurlcandlelight.global.transmit.live/hls/68714af3296cf9171b9d7de5/playli
 https://video0.rogohosting.com:19360/4982/4982.m3u8
 #EXTINF:-1 tvg-id="SRFernsehen.de@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/SR_Fernsehen_Logo_2023.svg/960px-SR_Fernsehen_Logo_2023.svg.png" group-title="Undefined",SR Fernsehen (720p)
 https://srfs.akamaized.net/hls/live/689649/srfsgeo/index.m3u8
+#EXTINF:-1 tvg-id="SRFernsehen.de@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/SR_Fernsehen_Logo_2023.svg/960px-SR_Fernsehen_Logo_2023.svg.png" http-referrer="sr-live.ard-mcdn.de" http-user-agent="Mozilla/5.0 (Linux; Android 17; SM-S936B Build/CP2A .260605.016; wy) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36" group-title="Undefined",SR Fernsehen HD (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=sr-live.ard-mcdn.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 17; SM-S936B Build/CP2A .260605.016; wy) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36
+https://sr-live.ard-mcdn.de/sr/live/hls/de/master540p1600.m3u8
+#EXTINF:-1 tvg-id="SRF1.ch@SD" tvg-logo="https://i.imgur.com/xgml2Pl.png" http-referrer="https://lsvs-srf1-d.akamaized.net/" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" group-title="Undefined",SRF 1 (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=https://lsvs-srf1-d.akamaized.net/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://lsvs-srf1-d.akamaized.net/out/v1/lsvs/srf-1/cmaf-dash-widevine-l3/dash-master.mpd
 #EXTINF:-1 tvg-id="SRFinfo.ch@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Logo_SRF_info.svg/960px-Logo_SRF_info.svg.png" group-title="Undefined",SRF info (720p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/srf_info/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="SRFzwei.ch@SD" tvg-logo="https://i.imgur.com/887SKjm.png" http-referrer="https://lsvs-srfzwei-d.akamaized.net" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" group-title="Undefined",SRF zwei (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=https://lsvs-srfzwei-d.akamaized.net
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+https://lsvs-srfzwei-d.akamaized.net/out/v1/lsvs/srf-2/cmaf-dash-widevine-l3/dash-master.mpd
 #EXTINF:-1 tvg-id="SristiTV.in@SD" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Sristi_TV.png" group-title="Undefined",Sristi TV (1080p)
 https://stream.ottlive.co.in/sristitv/index.m3u8
 #EXTINF:-1 tvg-id="SriwijayaTV.id@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/id/7/75/SriwijayaTV_2014.png" http-referrer="sriwijayatv.tv" group-title="Undefined",Sriwijaya TV (720p) [Not 24/7]
@@ -1781,6 +1793,10 @@ https://swrbwd-hls.akamaized.net/hls/live/2018672/swrbwd/master.m3u8
 https://dash4.antik.sk/live/test_swr_tizen/playlist.m3u8
 #EXTINF:-1 tvg-id="SWRFernsehenRheinlandPfalz.de@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/SWR_Logo_2023.svg/960px-SWR_Logo_2023.svg.png" group-title="Undefined",SWR Fernsehen Rheinland-Pfalz (720p) [Geo-blocked]
 https://swrrpd-hls.akamaized.net/hls/live/2018676/swrrpd/master.m3u8
+#EXTINF:-1 tvg-id="SWRFernsehenRheinlandPfalz.de@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/SWR_Logo_2023.svg/960px-SWR_Logo_2023.svg.png" http-referrer="mcdn.swr.de" http-user-agent="Mozilla/5.0 (Linux, Android 17; SM-S936B Build/CP2A.260605.016; wy) AppleWebkit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36" group-title="Undefined",SWR Fernsehen Rheinland-Pfalz HD (576p) [Geo-blocked]
+#EXTVLCOPT:http-referrer=mcdn.swr.de
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux, Android 17; SM-S936B Build/CP2A.260605.016; wy) AppleWebkit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.7 Mobile Safari/537.36
+https://mcdn.swr.de/swr/swrrpd/master540p-1600.m3u8
 #EXTINF:-1 tvg-id="Syfy.fr@SD" tvg-logo="https://i.imgur.com/gUOXdjv.png" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3" group-title="Undefined",Syfy (Francia)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
 http://99.27.51.147:8080/SYFY/index.m3u8
