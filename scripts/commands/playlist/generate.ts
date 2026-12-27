@@ -118,11 +118,16 @@ async function main() {
   logger.info('generating index.language.m3u...')
   await new IndexLanguageGenerator({ streams, logFile }).generate()
 
+  const localeStorage = new Storage('locales')
+
   const availableLocales = data.locales.filter(
     (locale: sdk.Models.Locale) => locale.namespaces.length > 0
   )
 
   for (const locale of availableLocales.all()) {
+    const hasLocaleFile = await localeStorage.exists(`${locale.code}.json`)
+    if (!hasLocaleFile) continue
+
     logger.info(`generating locales/${locale.code}/...`)
     data.locale = locale.code
     await data.i18n.changeLanguage(locale.code)
