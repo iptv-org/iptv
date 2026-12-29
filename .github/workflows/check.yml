@@ -18,11 +18,11 @@ jobs:
         run: |
           git fetch origin master:master
           ANY_CHANGED=false
-          ALL_CHANGED_FILES=$(git diff --diff-filter=ACMRT --name-only master -- streams/ | tr '\n' ' ')
-          if [ -n "${ALL_CHANGED_FILES}" ]; then
+          # File names come from the pull request, so they are kept out of the workflow expressions
+          git diff -z --diff-filter=ACMRT --name-only master -- streams/ > "$RUNNER_TEMP/changed_files"
+          if [ -s "$RUNNER_TEMP/changed_files" ]; then
             ANY_CHANGED=true
           fi
-          echo "all_changed_files=$ALL_CHANGED_FILES" >> "$GITHUB_OUTPUT"
           echo "any_changed=$ANY_CHANGED" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: steps.files.outputs.any_changed == 'true'
@@ -35,5 +35,6 @@ jobs:
       - name: Validate changed files
         if: steps.files.outputs.any_changed == 'true'
         run: |
-          npm run playlist:lint -- ${{ steps.files.outputs.all_changed_files }}
-          npm run playlist:validate -- --log-level=error ${{ steps.files.outputs.all_changed_files }}
+          mapfile -d '' -t FILES < "$RUNNER_TEMP/changed_files"
+          npm run playlist:lint -- "${FILES[@]}"
+          npm run playlist:validate -- --log-level=error "${FILES[@]}"
