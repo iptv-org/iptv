@@ -1,4 +1,6 @@
-# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+version: 3
+inheritance: true
 reviews:
-  path_filters:
-    - '!streams/**'
+  behavior:
+    path_filters:
+      - '!streams/**'
