@@ -192,6 +192,8 @@ streams/fr.m3u
 │  7  │ AlpedHuezTV.fr            │ https://edge.vedge.infomaniak.com/livecast/ik:adhtv/chunklist.m3u8                                   │ Not 24/7       │ HTTP_NOT_FOUND            │
 ```
 
+The status is `OK` only if the video itself could be downloaded. Codes starting with `VIDEO_` mean that the link opens, but the video behind it does not.
+
 Also, if you add the `--fix` option to the command, the script will automatically remove all broken streams it finds from your local copy of the playlists:
 
 ```sh
