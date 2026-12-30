@@ -68,13 +68,14 @@
     "node-cleanup": "^2.1.2",
     "normalize-url": "^8.1.0",
     "socks-proxy-agent": "^8.0.5",
-    "tsx": "^4.20.3",
-    "vitest": "^5.0.1"
+    "tsx": "^4.19.2",
+    "vitest": "^3.2.4"
   },
   "overrides": {
     "@xmldom/xmldom": ">=0.8.13 <1.0.0",
     "cross-spawn": "^7.0.7",
-    "glob": "$glob"
+    "glob": "$glob",
+    "esbuild": "0.25.12"
   },
   "devDependencies": {
     "eslint-config-prettier": "^10.2.0"
