@@ -43,6 +43,25 @@ describe('playlist:edit', () => {
     expect(content).toContain('tvg-id="HewadTV.af",Hewad TV (720p) [Not 24/7]')
     expect(content).toContain('tvg-id="",Télévision française 1 (480p)')
   })
+
+  it('does not change the playlist if it could not be parsed', () => {
+    const playlist = [
+      '#EXTM3U',
+      '#EXTINF:-1 tvg-id="",Hewad TV',
+      'https://example.com/1.m3u8',
+      '#EXTINF:-1 tvg-id="",',
+      'https://example.com/2.m3u8',
+      ''
+    ].join('\n')
+    fs.writeFileSync('tests/__data__/output/playlist.m3u', playlist)
+
+    const cmd = `${ENV_VAR} npm run playlist:edit --- tests/__data__/output/playlist.m3u`
+    expect(() => execSync(cmd, { encoding: 'utf8', stdio: 'pipe' })).toThrow(
+      '"name" property is required'
+    )
+
+    expect(fs.readFileSync('tests/__data__/output/playlist.m3u', 'utf8')).toBe(playlist)
+  })
 })
 
 function checkStdout(stdout: string) {

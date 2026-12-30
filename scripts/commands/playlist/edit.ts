@@ -41,7 +41,7 @@ if (relative.startsWith('..') || path.isAbsolute(relative)) {
 }
 
 const storage = new Storage()
-let parsedStreams = new Collection<Stream>()
+let parsedStreams: Collection<Stream> | undefined
 
 main(filepath)
 nodeCleanup(() => {
@@ -188,7 +188,8 @@ function getFeedChoises(feeds: Collection<sdk.Models.Feed>): Choice[] {
 }
 
 function save(filepath: string) {
-  if (!storage.existsSync(filepath)) return
+  // Nothing to save if the script stopped before the playlist was parsed
+  if (!parsedStreams || !storage.existsSync(filepath)) return
   const playlist = new Playlist(parsedStreams, { public: false, raw: true })
   storage.saveSync(filepath, playlist.toString())
   logger.info(`\nFile '${filepath}' successfully saved`)
