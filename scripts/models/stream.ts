@@ -400,11 +400,18 @@ export class Stream extends sdk.Models.Stream {
       return logo.format ? levelByFormat[logo.format] : 0
     }
 
+    // The feed's own logo comes before the logo shared by the whole channel. Formats that rank
+    // below JPEG are left out, so that they don't replace a PNG or JPEG of the channel
+    const feedId = this.feed
+    function ownLogo(logo: sdk.Models.Logo): number {
+      return logo.feed === feedId && ['PNG', 'JPEG'].includes(logo.format || '') ? 1 : 0
+    }
+
     function size(logo: sdk.Models.Logo): number {
       return Math.abs(512 - logo.width) + Math.abs(512 - logo.height)
     }
 
-    return logos.sortBy([format, size], ['desc', 'asc'], false)
+    return logos.sortBy([ownLogo, format, size], ['desc', 'desc', 'asc'], false)
   }
 
   getFilepath(): string {
