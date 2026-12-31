@@ -2,7 +2,7 @@
 
 <!-- @auto-generated locales:start -->
 
-[English](../../README.md) • [Español](../es/readme.md) • **Bahasa Indonesia**
+[English](../../README.md) • [Español](../es/readme.md) • **Indonesia**
 
 <!-- @auto-generated locales:end -->
 
