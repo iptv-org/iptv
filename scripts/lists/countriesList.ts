@@ -10,6 +10,11 @@ export class CountriesList extends List {
       buildItems(locale, findLogItem) {
         const items = new Collection<ListItem>()
 
+        const subdivisionsByCountry = data.subdivisions.groupBy(
+          (subdivision: sdk.Models.Subdivision) => subdivision.country
+        )
+        const citiesByCountry = data.cities.groupBy((city: sdk.Models.City) => city.country)
+
         data.countries.forEach((country: sdk.Models.Country) => {
           const countryCode = country.code
           const countryName = data.i18n.t(`countries:${countryCode}/name`, {
@@ -27,14 +32,10 @@ export class CountriesList extends List {
             children: new Collection<ListItem>()
           }
 
-          const countrySubdivisions = data.subdivisions.filter(
-            (subdivision: sdk.Models.Subdivision) => subdivision.country === countryCode
-          )
-          const countryCities = data.cities.filter(
-            (city: sdk.Models.City) => city.country === countryCode
-          )
+          const countrySubdivisions = subdivisionsByCountry.get(countryCode) || []
+          const countryCities = citiesByCountry.get(countryCode) || []
 
-          if (countrySubdivisions.isNotEmpty()) {
+          if (countrySubdivisions.length > 0) {
             countrySubdivisions.forEach((subdivision: sdk.Models.Subdivision) => {
               const subdivisionCode = subdivision.code
               const subdivisionName = data.i18n.t(`subdivisions:${subdivisionCode}/name`, {
@@ -76,7 +77,7 @@ export class CountriesList extends List {
                 countryItem.children!.add(subdivisionItem)
               }
             })
-          } else if (countryCities.isNotEmpty()) {
+          } else if (countryCities.length > 0) {
             countryCities.forEach((city: sdk.Models.City) => {
               const citiesLogItem = findLogItem('cities', `cities/${city.code.toLowerCase()}.m3u`)
               if (!citiesLogItem) return
